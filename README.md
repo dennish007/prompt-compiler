@@ -124,6 +124,24 @@ Voor inspectie zonder output te schrijven:
 promptc compile --input tests/fixtures/markdown/fa_agent/prompt-fa-agent.md --dryrun --inspect
 ```
 
+## Examples En Best Practices
+
+Deze repo gebruikt `examples/` niet alleen als demo, maar ook als praktische
+best-practice documentatie. De voorbeelden laten zien hoe je prompts modelleert
+als typed function calls met expliciete runtime input en output contracts.
+
+Start hier:
+
+```text
+guideline-prompt.md
+examples/fa-agent/README.md
+```
+
+De guideline beschrijft het gebruik van `promptc`, de sidecar convention en de
+rol van compiled Markdown. Het FA Agent voorbeeld laat zien hoe een reusable
+prompt wordt gecompileerd terwijl runtime input, zoals een `stock`, pas bij
+uitvoering wordt aangeleverd.
+
 ## Commands
 
 ### Compile
@@ -258,6 +276,7 @@ contracts/
   prompt-compiler.output.schema.json
 docs/
   outline.md
+guideline-prompt.md
 runbook/
   runbook.md
 src/
