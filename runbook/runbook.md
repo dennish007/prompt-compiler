@@ -1,0 +1,40 @@
+# Prompt Compiler Runbook
+
+Status: draft
+
+## Installatie
+
+```text
+uv venv .venv
+source .venv/bin/activate
+uv pip install -e ".[dev]"
+```
+
+## Basisgebruik
+
+```text
+promptc compile --agent agents/risk_agent.md --config configs/risk_agent.yaml --schema schemas/risk_verdict.schema.json --output compiled/risk_agent.mdc
+```
+
+## Contract
+
+- CLI-contract: `contracts/prompt-compiler.v1.yaml`
+- Input schema: `contracts/prompt-compiler.input.schema.json`
+- Output schema: `contracts/prompt-compiler.output.schema.json`
+
+## Operationele Afspraken
+
+- stdout is altijd machineleesbare JSON voor compile- en validate-commands.
+- stderr bevat alleen diagnostiek.
+- Promptinhoud wordt naar `.mdc` bestanden geschreven, niet naar stdout.
+- Secrets worden niet gelezen, gelogd of naar repo-bestanden geschreven.
+- De eerste versie gebruikt geen netwerk.
+- Installs verlopen altijd via `uv` binnen `.venv`.
+
+## Checks
+
+```text
+uv run pytest
+uv run ruff check .
+uv run pyright
+```

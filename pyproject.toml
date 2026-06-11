@@ -1,0 +1,61 @@
+[build-system]
+requires = ["setuptools==80.9.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "prompt-compiler-toolkit"
+version = "0.1.0"
+description = "Contract-first CLI for compiling prompt sources into reusable prompt artifacts."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "pydantic==2.12.5",
+    "PyYAML==6.0.3",
+    "typer==0.20.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pyright==1.1.409",
+    "pytest==9.0.3",
+    "pytest-cov==7.0.0",
+    "ruff==0.14.8",
+    "yamllint==1.38.0",
+]
+
+[project.scripts]
+promptc = "prompt_compiler.cli:main"
+prompt-compiler = "prompt_compiler.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 120
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = [
+    "E",
+    "F",
+    "I",
+    "UP",
+    "B",
+    "SIM",
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**/*.py" = ["B011", "E402", "I001"]
+
+[tool.pyright]
+include = ["src", "tests"]
+pythonVersion = "3.11"
+typeCheckingMode = "basic"

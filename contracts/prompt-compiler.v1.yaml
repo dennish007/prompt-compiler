@@ -1,0 +1,27 @@
+name: prompt-compiler
+version: 1.0.0
+command: promptc
+description: Compile prompt sources into normalized .mdc runtime artifacts.
+args:
+  agent_path: ./agents/example_agent.md
+  config_path: ./configs/example_agent.yaml
+  schema_path: ./schemas/example.schema.json
+  output_path: ./compiled/example_agent.mdc
+stdin:
+  content_type: none
+stdout:
+  content_type: application/json
+stderr:
+  usage: diagnostics and validation errors only
+exit_codes:
+  0: success
+  1: expected runtime error
+  2: invalid input, CLI usage error, or contract violation
+  3: missing prompt source
+  4: output write failed
+examples:
+  - args:
+      agent_path: agents/risk_agent.md
+      config_path: configs/risk_agent.yaml
+      schema_path: schemas/risk_verdict.schema.json
+      output_path: compiled/risk_agent.mdc

@@ -1,0 +1,61 @@
+# Prompt Compiler
+
+Status: outline
+
+`prompt-compiler` wordt een contract-first Python CLI voor het samenstellen,
+valideren en exporteren van promptbronnen naar herbruikbare `.mdc`
+runtime-artifacts.
+
+De projectopzet volgt de CLI-richtlijnen uit `../Tools`:
+
+- Python 3.11 of nieuwer;
+- Typer voor de commandline-interface;
+- PyYAML met `safe_load()` voor YAML-contracten;
+- Pydantic voor typed contract- en inputvalidatie;
+- JSON naar stdout voor machineleesbare resultaten;
+- stderr alleen voor diagnostiek;
+- voorspelbare exit codes;
+- dependencies in `pyproject.toml`;
+- installs via `uv` binnen `.venv`;
+- minimaal unit tests, CLI-tests en contracttests.
+
+## Voorlopige Scope
+
+De eerste versie compileert bronbestanden uit `agents/`, `configs/` en
+`schemas/` naar een genormaliseerd artifact in `compiled/`.
+
+Niet in de eerste versie:
+
+- remote registry-publicatie;
+- secretsbeheer;
+- modeluitvoering;
+- automatische evaluatie van promptkwaliteit.
+
+## Projectstructuur
+
+```text
+contracts/
+  prompt-compiler.v1.yaml
+  prompt-compiler.input.schema.json
+  prompt-compiler.output.schema.json
+agents/
+configs/
+schemas/
+compiled/
+docs/
+  outline.md
+runbook/
+  runbook.md
+src/
+  prompt_compiler/
+tests/
+```
+
+## Command
+
+```text
+promptc compile --agent agents/risk_agent.md --config configs/risk_agent.yaml --schema schemas/risk_verdict.schema.json --output compiled/risk_agent.mdc
+```
+
+stdout blijft JSON. De gecompileerde prompt wordt naar een `.mdc` bestand
+geschreven.
