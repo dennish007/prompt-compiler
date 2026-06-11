@@ -204,3 +204,27 @@ def test_verbose_writes_diagnostics_to_stderr_only(tmp_path: Path) -> None:
     assert "input:" in result.stderr
     payload = json.loads(result.stdout)
     assert payload["status"] == "ok"
+
+
+def test_fa_agent_example_compiles_as_prompt_function(tmp_path: Path) -> None:
+    example = Path(__file__).parents[2] / "examples" / "fa-agent"
+    output_path = tmp_path / "prompt-fa-agent.mdc"
+
+    result = CliRunner().invoke(
+        app,
+        [
+            "compile",
+            "--input",
+            str(example / "prompt-fa-agent.md"),
+            "--output",
+            str(output_path),
+            "--inspect",
+        ],
+    )
+
+    assert result.exit_code == 0
+    compiled = output_path.read_text(encoding="utf-8")
+    assert "analyse(stock: string)" in compiled
+    assert "{{ stock }}" in compiled
+    payload = json.loads(result.stdout)
+    assert payload["metadata"]["inspection"]["template_variables"] == ["stock"]

@@ -1,0 +1,10 @@
+name: fa_agent
+version: 0.1.0
+description: Fundamental Analysis Agent prompt function.
+variables:
+  stock:
+    required: true
+    default: "{{ stock }}"
+artifact:
+  format: mdc
+  target: examples/fa-agent/prompt-fa-agent.mdc

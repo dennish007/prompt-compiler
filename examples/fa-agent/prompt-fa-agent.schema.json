@@ -1,0 +1,107 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Fundamental Analysis Result",
+  "type": "object",
+  "required": [
+    "business_quality",
+    "financial_quality",
+    "valuation",
+    "growth_outlook",
+    "risk_factors",
+    "confidence_level"
+  ],
+  "properties": {
+    "business_quality": {
+      "$ref": "#/$defs/scored_assessment"
+    },
+    "financial_quality": {
+      "$ref": "#/$defs/assessment"
+    },
+    "valuation": {
+      "type": "object",
+      "required": ["rating", "evidence"],
+      "properties": {
+        "rating": {
+          "type": "string",
+          "enum": ["UNDERVALUED", "FAIR_VALUE", "OVERVALUED", "INSUFFICIENT_DATA"]
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "growth_outlook": {
+      "$ref": "#/$defs/assessment"
+    },
+    "risk_factors": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["category", "rank", "evidence"],
+        "properties": {
+          "category": {
+            "type": "string"
+          },
+          "rank": {
+            "type": "string",
+            "enum": ["LOW", "MEDIUM", "HIGH", "INSUFFICIENT_DATA"]
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "confidence_level": {
+      "type": "string",
+      "enum": ["LOW", "MEDIUM", "HIGH"]
+    }
+  },
+  "$defs": {
+    "assessment": {
+      "type": "object",
+      "required": ["summary", "evidence"],
+      "properties": {
+        "summary": {
+          "type": "string"
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "scored_assessment": {
+      "type": "object",
+      "required": ["score", "summary", "evidence"],
+      "properties": {
+        "score": {
+          "type": ["integer", "string"],
+          "enum": [0, 1, 2, 3, 4, "INSUFFICIENT_DATA"]
+        },
+        "summary": {
+          "type": "string"
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}
