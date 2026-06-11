@@ -77,6 +77,20 @@ stdout bevat JSON met minimaal:
 
 De promptinhoud zelf gaat naar het `.mdc` outputbestand, niet naar stdout.
 
+## Waarde Van `.mdc`
+
+Gewone Markdown is bronmateriaal voor mensen. `.mdc` is het runtime-artifact.
+
+`.mdc` voegt toe:
+
+- hashes van source, config en schema;
+- compiler-versie;
+- compilemoment;
+- gerenderde Jinja2-output;
+- expliciete koppeling met het JSON Schema.
+
+Daarmee is zichtbaar welke promptversie werkelijk is uitgevoerd.
+
 ## Exit Codes
 
 - `0`: success;

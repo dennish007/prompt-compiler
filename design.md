@@ -200,6 +200,30 @@ Een `.mdc` artifact bevat minimaal:
 - `compiler_version`;
 - `compiled_at`.
 
+## Waarde Van Compiled Markdown
+
+Gewone Markdown blijft de source of truth voor mensen. Het is de plek waar een
+prompt wordt geschreven, besproken en gereviewd. Compiled Markdown is de
+runtimevorm van die prompt.
+
+Het verschil is bewust:
+
+| Aspect | Gewone Markdown | Compiled Markdown |
+| --- | --- | --- |
+| Doel | Schrijven en reviewen. | Uitvoeren en auditen. |
+| Metadata | Staat los in config/schema. | Zit in YAML frontmatter. |
+| Template state | Kan Jinja2-variabelen bevatten. | Is volledig gerenderd. |
+| Contract | Impliciet of naastliggend. | Expliciet gekoppeld via `schema_hash`. |
+| Reproduceerbaarheid | Afhankelijk van externe context. | Bevat hashes en compiler version. |
+
+Compiled Markdown voorkomt dat runtime tooling per ongeluk een verouderde,
+ongeldige of niet-gevalideerde bronprompt uitvoert. De `.mdc` zegt: deze prompt
+is gebouwd uit deze source, met deze config, dit schema en deze compiler.
+
+Bij promptwijzigingen moet daarom ook het `.mdc` artifact worden bijgewerkt.
+`compile-all --check` moet later afdwingen dat committed artifacts nog gelijk
+lopen met hun bronnen.
+
 ## Commands
 
 Eerste commandset:

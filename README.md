@@ -44,6 +44,37 @@ source prompt
 
 Daarmee worden prompt-runs reproduceerbaar, diffbaar en traceerbaar.
 
+## Waarom Compiled Markdown
+
+Gewone Markdown is geschikt als bronbestand: mensen kunnen het lezen, reviewen
+en aanpassen. Voor runtimegebruik mist gewone Markdown alleen context: je ziet
+niet automatisch met welke config, welk schema of welke compiler-versie de
+prompt bedoeld was.
+
+Compiled Markdown (`.mdc`) voegt die runtimecontext toe zonder de prompttekst
+onleesbaar te maken.
+
+| Gewone Markdown | Compiled Markdown |
+| --- | --- |
+| Menselijke source prompt. | Runtime artifact. |
+| Geen ingebouwde link met config of schema. | Bevat config- en schema-hashes. |
+| Geen compiler-versie of compilemoment. | Bevat `compiler_version` en `compiled_at`. |
+| Templatevariabelen kunnen nog ongerenderd zijn. | Jinja2 is gerenderd met strict variable checks. |
+| Geschikt voor schrijven en review. | Geschikt voor uitvoeren, audit en reproductie. |
+
+De waarde zit vooral in:
+
+- traceerbaarheid: `source_hash`, `config_hash` en `schema_hash`;
+- reproduceerbaarheid: dezelfde inputs leveren hetzelfde promptdeel op;
+- runtime-scheiding: productie gebruikt artifacts, niet losse bronprompts;
+- contractkoppeling: de prompt verwijst naar het JSON Schema waarmee output
+  gevalideerd moet worden;
+- reviewbaarheid: wijzigingen in source en compiled artifact zijn samen
+  zichtbaar in Git.
+
+Gebruik dus `.md` of `.md.j2` om prompts te schrijven. Gebruik `.mdc` om prompts
+uit te voeren.
+
 ## Installatie
 
 Gebruik altijd `uv` binnen de lokale `.venv`.
