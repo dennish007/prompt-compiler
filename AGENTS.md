@@ -77,7 +77,7 @@ prompt-fa-agent.mdc
 ```
 
 Bij wijzigingen aan een prompt moet de bijbehorende `.mdc` opnieuw met
-`promptc compile --agent <prompt.md>` worden gegenereerd en mee worden
+`promptc compile --input <prompt.md>` worden gegenereerd en mee worden
 gecommit. Systeemtests moeten bewijzen dat de compile-output wijzigt wanneer de
 bronprompt wijzigt.
 

@@ -48,7 +48,7 @@ compiled/<name>.mdc
 
 ```mermaid
 flowchart TD
-    A["User runs: promptc compile --agent prompt.md"] --> B["Resolve paths"]
+    A["User runs: promptc compile --input prompt.md"] --> B["Resolve paths"]
     B --> C{"--config supplied?"}
     C -->|Yes| C1["Use explicit config path"]
     C -->|No| C2["Use sidecar: prompt.config.yaml"]
@@ -91,7 +91,7 @@ flowchart TD
 
 Minimale input:
 
-- prompt source: `.md` of `.md.j2`;
+- input prompt source: `.md`, `.md.j2` of stdin via `--input -`;
 - config: YAML;
 - schema: JSON Schema.
 
@@ -204,14 +204,14 @@ Een `.mdc` artifact bevat minimaal:
 
 Eerste commandset:
 
-- `promptc compile --agent <agent.md.j2> --config <config.yaml> --schema <schema.json> --output <artifact.mdc>`;
-- `promptc validate --agent <agent.md.j2> --config <config.yaml> --schema <schema.json>`;
+- `promptc compile --input <prompt.md.j2> --config <config.yaml> --schema <schema.json> --output <artifact.mdc>`;
+- `promptc validate --input <prompt.md.j2> --config <config.yaml> --schema <schema.json>`;
 - `promptc compile-all`;
 - `promptc compile-all --check`;
 - `promptc contract --format json`.
 
 Wanneer `--config`, `--schema` of `--output` ontbreken, leidt `promptc` deze af
-van het agentpad. Voor `prompt-fa-agent.md` worden dat:
+van het inputpad. Voor `prompt-fa-agent.md` worden dat:
 
 - `prompt-fa-agent.config.yaml`;
 - `prompt-fa-agent.schema.json`;
@@ -237,14 +237,36 @@ gebruikt tijdens compile en validate.
 - `--optimize`: render en normaliseer de prompt naar een compacte runtimevorm;
 - `--inspect`: voeg inspectiemetadata toe aan JSON stdout;
 - `--dry-run` en alias `--dryrun`: valideer en render zonder `.mdc` te schrijven.
+- `--verbose` en alias `-v`: schrijf resolved paths en diagnostics naar stderr.
 
 ## Contractregels
 
 - stdout is machineleesbare JSON;
+- stdin is prompt source wanneer `--input -` wordt gebruikt;
 - promptinhoud wordt naar `.mdc` bestanden geschreven, niet naar stdout;
 - stderr bevat alleen diagnostiek;
 - secrets worden niet gelogd of naar artifacts geschreven;
 - exit codes zijn voorspelbaar en gedocumenteerd.
+
+## IO En Exit Codes
+
+| Kanaal | Gebruik |
+| --- | --- |
+| stdin | Alleen prompt source wanneer `--input -` is gebruikt. |
+| stdout | Altijd een JSON result object met `status`, paden, metadata, warnings en eventueel `error`. |
+| stderr | Diagnostics, validatiefouten en extra `--verbose`/`-v` informatie. |
+| bestanden | `.mdc` artifact bij succesvolle compile zonder `--dryrun`. |
+
+| Exit code | Betekenis |
+| --- | --- |
+| `0` | Success. |
+| `1` | Verwachte runtimefout. |
+| `2` | Invalid input, CLI usage error of contract violation. |
+| `3` | Ontbrekende prompt source, config of schema. |
+| `4` | Output write failed. |
+
+`--verbose` en `-v` mogen nooit stdout veranderen. Ze voegen alleen extra
+diagnostics toe aan stderr, zodat stdout betrouwbaar machineleesbaar blijft.
 
 ## Teststrategie
 

@@ -14,6 +14,10 @@ def test_compile_help_includes_extension_flags() -> None:
     result = CliRunner().invoke(app, ["compile", "--help"])
 
     assert result.exit_code == 0
+    assert "--input" in result.stdout
+    assert "--agent" not in result.stdout
     assert "--optimize" in result.stdout
     assert "--inspect" in result.stdout
     assert "--dryrun" in result.stdout
+    assert "--verbose" in result.stdout
+    assert "-v" in result.stdout

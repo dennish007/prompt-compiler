@@ -38,11 +38,12 @@ class OutputWriteError(CompileError):
 
 @dataclass(frozen=True)
 class CompileRequest:
-    agent_path: Path
+    input_path: Path
     config_path: Path
     schema_path: Path
     output_path: Path
     options: CompileOptions
+    stdin_text: str | None = None
 
 
 @dataclass(frozen=True)
@@ -54,7 +55,7 @@ class CompileArtifact:
 
 
 def compile_prompt(request: CompileRequest) -> CompileArtifact:
-    agent_text = _read_text(request.agent_path)
+    input_text = request.stdin_text if request.stdin_text is not None else _read_text(request.input_path)
     config_text = _read_text(request.config_path)
     schema_text = _read_text(request.schema_path)
 
@@ -62,15 +63,15 @@ def compile_prompt(request: CompileRequest) -> CompileArtifact:
     schema = _load_schema(schema_text, request.schema_path)
     Draft202012Validator.check_schema(schema)
 
-    rendered = _render_prompt(agent_text, config)
+    rendered = _render_prompt(input_text, config)
     if request.options.optimize:
         rendered = _optimize_prompt(rendered)
 
     metadata = {
-        "agent_path": str(request.agent_path),
+        "input_path": str(request.input_path),
         "config_path": str(request.config_path),
         "schema_path": str(request.schema_path),
-        "source_hash": _hash_text(agent_text),
+        "source_hash": _hash_text(input_text),
         "config_hash": _hash_text(config_text),
         "schema_hash": _hash_text(schema_text),
         "compiler_version": __version__,
@@ -108,7 +109,7 @@ def build_success_result(request: CompileRequest, artifact: CompileArtifact) -> 
     return CompileResult(
         status="ok",
         tool_version=__version__,
-        input_path=str(request.agent_path),
+        input_path=str(request.input_path),
         output_path=str(request.output_path),
         warnings=artifact.warnings,
         metadata=artifact.metadata,
@@ -117,7 +118,7 @@ def build_success_result(request: CompileRequest, artifact: CompileArtifact) -> 
 
 def build_error_result(
     *,
-    agent_path: Path,
+    input_path: Path,
     output_path: Path,
     code: str,
     message: str,
@@ -125,7 +126,7 @@ def build_error_result(
     return CompileResult(
         status="error",
         tool_version=__version__,
-        input_path=str(agent_path),
+        input_path=str(input_path),
         output_path=str(output_path),
         error={"code": code, "message": message},
     )

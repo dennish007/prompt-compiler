@@ -19,7 +19,7 @@ def test_compile_writes_mdc_artifact(tmp_path: Path) -> None:
         app,
         [
             "compile",
-            "--agent",
+            "--input",
             str(fixture / "agent.md"),
             "--config",
             str(fixture / "config.yaml"),
@@ -46,7 +46,7 @@ def test_compile_dryrun_does_not_write_artifact(tmp_path: Path) -> None:
         app,
         [
             "compile",
-            "--agent",
+            "--input",
             str(fixture / "agent.md"),
             "--config",
             str(fixture / "config.yaml"),
@@ -74,7 +74,7 @@ def test_compile_invalid_template_returns_json_error(tmp_path: Path) -> None:
         app,
         [
             "compile",
-            "--agent",
+            "--input",
             str(fixture / "agent.md.j2"),
             "--config",
             str(fixture / "config.yaml"),
@@ -100,7 +100,7 @@ def test_compile_fa_agent_fixture_preserves_forbidden_behaviour(tmp_path: Path) 
         app,
         [
             "compile",
-            "--agent",
+            "--input",
             str(fixture / "prompt-fa-agent.md"),
             "--output",
             str(output_path),
@@ -129,14 +129,78 @@ def test_compile_defaults_to_agent_sidecars(tmp_path: Path) -> None:
     config_path.write_text((fixture / "prompt-fa-agent.config.yaml").read_text(encoding="utf-8"), encoding="utf-8")
     schema_path.write_text((fixture / "prompt-fa-agent.schema.json").read_text(encoding="utf-8"), encoding="utf-8")
 
-    first = CliRunner().invoke(app, ["compile", "--agent", str(prompt_path)])
+    first = CliRunner().invoke(app, ["compile", "--input", str(prompt_path)])
     first_output = output_path.read_text(encoding="utf-8")
 
     prompt_path.write_text(prompt_path.read_text(encoding="utf-8") + "\n\nUpdate marker.\n", encoding="utf-8")
-    second = CliRunner().invoke(app, ["compile", "--agent", str(prompt_path)])
+    second = CliRunner().invoke(app, ["compile", "--input", str(prompt_path)])
     second_output = output_path.read_text(encoding="utf-8")
 
     assert first.exit_code == 0
     assert second.exit_code == 0
     assert "Update marker." in second_output
     assert first_output != second_output
+
+
+def test_compile_reads_prompt_from_stdin(tmp_path: Path) -> None:
+    fixture = FIXTURES / "fa_agent"
+    output_path = tmp_path / "stdin-fa-agent.mdc"
+
+    result = CliRunner().invoke(
+        app,
+        [
+            "compile",
+            "--input",
+            "-",
+            "--config",
+            str(fixture / "prompt-fa-agent.config.yaml"),
+            "--schema",
+            str(fixture / "prompt-fa-agent.schema.json"),
+            "--output",
+            str(output_path),
+        ],
+        input=(fixture / "prompt-fa-agent.md").read_text(encoding="utf-8"),
+    )
+
+    assert result.exit_code == 0
+    compiled = output_path.read_text(encoding="utf-8")
+    assert "input_path: '-'" in compiled
+    assert "# FA Agent" in compiled
+    payload = json.loads(result.stdout)
+    assert payload["input_path"] == "-"
+
+
+def test_compile_stdin_requires_explicit_schema_and_config() -> None:
+    result = CliRunner().invoke(app, ["compile", "--input", "-", "--dryrun"], input="# Prompt")
+
+    assert result.exit_code == 2
+    assert "--input - requires explicit --config and --schema" in result.stderr
+    payload = json.loads(result.stdout)
+    assert payload["status"] == "error"
+    assert payload["error"]["code"] == "invalid_input"
+
+
+def test_verbose_writes_diagnostics_to_stderr_only(tmp_path: Path) -> None:
+    fixture = FIXTURES / "basic_agent"
+    output_path = tmp_path / "basic_agent.mdc"
+
+    result = CliRunner().invoke(
+        app,
+        [
+            "compile",
+            "--input",
+            str(fixture / "agent.md"),
+            "--config",
+            str(fixture / "config.yaml"),
+            "--schema",
+            str(fixture / "schema.schema.json"),
+            "--output",
+            str(output_path),
+            "-v",
+        ],
+    )
+
+    assert result.exit_code == 0
+    assert "input:" in result.stderr
+    payload = json.loads(result.stdout)
+    assert payload["status"] == "ok"

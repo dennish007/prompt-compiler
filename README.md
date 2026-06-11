@@ -59,7 +59,7 @@ uv pip install -e ".[dev]"
 Compileer de FA-agent fixture:
 
 ```text
-promptc compile --agent tests/fixtures/markdown/fa_agent/prompt-fa-agent.md
+promptc compile --input tests/fixtures/markdown/fa_agent/prompt-fa-agent.md
 ```
 
 Omdat de sidecars naast de prompt staan, leidt `promptc` deze paden af:
@@ -73,7 +73,7 @@ tests/fixtures/markdown/fa_agent/prompt-fa-agent.mdc
 Voor inspectie zonder output te schrijven:
 
 ```text
-promptc compile --agent tests/fixtures/markdown/fa_agent/prompt-fa-agent.md --dryrun --inspect
+promptc compile --input tests/fixtures/markdown/fa_agent/prompt-fa-agent.md --dryrun --inspect
 ```
 
 ## Commands
@@ -81,14 +81,14 @@ promptc compile --agent tests/fixtures/markdown/fa_agent/prompt-fa-agent.md --dr
 ### Compile
 
 ```text
-promptc compile --agent <prompt.md>
+promptc compile --input <prompt.md>
 ```
 
 Expliciete paden kunnen ook:
 
 ```text
 promptc compile \
-  --agent agents/risk_agent.md \
+  --input agents/risk_agent.md \
   --config configs/risk_agent.yaml \
   --schema schemas/risk_verdict.schema.json \
   --output compiled/risk_agent.mdc
@@ -99,11 +99,12 @@ Opties:
 - `--optimize`: normaliseer de gerenderde prompt voor runtime;
 - `--inspect`: voeg inspectiemetadata toe aan JSON stdout;
 - `--dry-run` of `--dryrun`: valideer en render zonder `.mdc` te schrijven.
+- `--verbose` of `-v`: schrijf resolved paths en diagnostics naar stderr.
 
 ### Validate
 
 ```text
-promptc validate --agent <prompt.md>
+promptc validate --input <prompt.md>
 ```
 
 `validate` gebruikt dezelfde sidecar discovery als `compile`, maar schrijft geen
@@ -143,7 +144,7 @@ Voorbeeld:
 
 ```yaml
 ---
-agent_path: tests/fixtures/markdown/fa_agent/prompt-fa-agent.md
+input_path: tests/fixtures/markdown/fa_agent/prompt-fa-agent.md
 compiled_at: '2026-06-11T20:32:55+00:00'
 compiler_version: 0.1.0
 config_hash: c238ff78cf3a3caa6962ab3707844b41374177ad94e1429d7b261bd7dcac5db0
@@ -156,6 +157,27 @@ source_hash: fc90f0e501fa5eef06a8a91c218bab1b08c15ee0608b61eb21e3857a5b815e72
 
 stdout blijft machineleesbare JSON. De promptinhoud zelf gaat naar het `.mdc`
 bestand, niet naar stdout.
+
+## Stdin, Stdout, Stderr En Exit Codes
+
+`promptc` kan prompttekst ook via stdin lezen:
+
+```text
+promptc compile --input - --config prompt.config.yaml --schema prompt.schema.json --output prompt.mdc
+```
+
+Bij `--input -` zijn `--config` en `--schema` verplicht, omdat sidecars niet van
+stdin kunnen worden afgeleid. `--output` is verplicht tenzij `--dryrun` wordt
+gebruikt.
+
+- stdin: prompt source wanneer `--input -` wordt gebruikt;
+- stdout: altijd machineleesbare JSON;
+- stderr: diagnostics, validatiefouten en `--verbose` output;
+- exit code `0`: success;
+- exit code `1`: verwachte runtimefout;
+- exit code `2`: invalid input, CLI usage error of contract violation;
+- exit code `3`: ontbrekende promptbron;
+- exit code `4`: output write failed.
 
 ## Schema Generatie
 

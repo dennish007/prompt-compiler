@@ -13,7 +13,7 @@ def test_compile_plain_markdown_fixture() -> None:
     fixture = FIXTURES / "basic_agent"
     artifact = compile_prompt(
         CompileRequest(
-            agent_path=fixture / "agent.md",
+            input_path=fixture / "agent.md",
             config_path=fixture / "config.yaml",
             schema_path=fixture / "schema.schema.json",
             output_path=Path("compiled/basic_agent.mdc"),
@@ -30,7 +30,7 @@ def test_compile_jinja_fixture_renders_defaults() -> None:
     fixture = FIXTURES / "jinja_agent"
     artifact = compile_prompt(
         CompileRequest(
-            agent_path=fixture / "agent.md.j2",
+            input_path=fixture / "agent.md.j2",
             config_path=fixture / "config.yaml",
             schema_path=fixture / "schema.schema.json",
             output_path=Path("compiled/risk_agent.mdc"),
@@ -47,7 +47,7 @@ def test_missing_jinja_variable_fails() -> None:
     with pytest.raises(InputError, match="undefined_required"):
         compile_prompt(
             CompileRequest(
-                agent_path=FIXTURES / "invalid_agent" / "agent.md.j2",
+                input_path=FIXTURES / "invalid_agent" / "agent.md.j2",
                 config_path=FIXTURES / "invalid_agent" / "config.yaml",
                 schema_path=FIXTURES / "invalid_agent" / "schema.schema.json",
                 output_path=Path("compiled/invalid_agent.mdc"),

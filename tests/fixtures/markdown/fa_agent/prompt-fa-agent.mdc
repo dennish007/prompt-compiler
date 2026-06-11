@@ -1,10 +1,10 @@
 ---
-agent_path: tests/fixtures/markdown/fa_agent/prompt-fa-agent.md
-compiled_at: '2026-06-11T20:32:55+00:00'
+compiled_at: '2026-06-11T20:43:51+00:00'
 compiler_version: 0.1.0
 config_hash: c238ff78cf3a3caa6962ab3707844b41374177ad94e1429d7b261bd7dcac5db0
 config_path: tests/fixtures/markdown/fa_agent/prompt-fa-agent.config.yaml
 dryrun: false
+input_path: tests/fixtures/markdown/fa_agent/prompt-fa-agent.md
 inspect: true
 inspection:
   rendered_characters: 2164

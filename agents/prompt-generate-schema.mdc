@@ -1,10 +1,10 @@
 ---
-agent_path: agents/prompt-generate-schema.md
-compiled_at: '2026-06-11T20:33:51+00:00'
+compiled_at: '2026-06-11T20:44:05+00:00'
 compiler_version: 0.1.0
 config_hash: f777964a9629493b8150085e42ae07b9984478c244d4b7367237e17c028a3667
 config_path: agents/prompt-generate-schema.config.yaml
 dryrun: false
+input_path: agents/prompt-generate-schema.md
 inspect: true
 inspection:
   rendered_characters: 791

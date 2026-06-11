@@ -3,16 +3,18 @@ version: 1.0.0
 command: promptc
 description: Compile prompt sources into normalized .mdc runtime artifacts.
 args:
-  agent_path: ./agents/example_agent.md
+  input_path: ./agents/example_agent.md
   config_path: ./configs/example_agent.yaml
   schema_path: ./schemas/example.schema.json
   output_path: ./compiled/example_agent.mdc
+stdin:
+  content_type: text/markdown
+  usage: only when input_path is "-"
 options:
   optimize: false
   inspect: false
   dryrun: false
-stdin:
-  content_type: none
+  verbose: false
 stdout:
   content_type: application/json
 stderr:
@@ -25,7 +27,7 @@ exit_codes:
   4: output write failed
 examples:
   - args:
-      agent_path: agents/risk_agent.md
+      input_path: agents/risk_agent.md
       config_path: configs/risk_agent.yaml
       schema_path: schemas/risk_verdict.schema.json
       output_path: compiled/risk_agent.mdc
@@ -33,3 +35,4 @@ examples:
       optimize: true
       inspect: false
       dryrun: false
+      verbose: false
