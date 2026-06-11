@@ -91,6 +91,14 @@ Gewone Markdown is bronmateriaal voor mensen. `.mdc` is het runtime-artifact.
 
 Daarmee is zichtbaar welke promptversie werkelijk is uitgevoerd.
 
+Een `.mdc` kan groter zijn dan de bron-`.md`, omdat frontmatter, hashes,
+schema/config-verwijzingen en compiler metadata worden toegevoegd. Dat is
+verwacht en geen probleem zolang die extra inhoud runtimecontext biedt.
+
+De inputprompt moet zelf een goede prompt blijven. `promptc` voegt
+reproduceerbaarheid en contractkoppeling toe, maar verbetert de promptinhoud
+niet automatisch.
+
 Performance kan een secundair voordeel zijn doordat renderen, sidecar-resolutie,
 metadata-opbouw en hashberekening naar compile time verschuiven. Dit is geen
 harde claim zonder benchmark.

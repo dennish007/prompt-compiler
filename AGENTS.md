@@ -64,6 +64,11 @@ Runtime artifacts:
 
 Gebruik voor de CLI primair het commando `promptc`.
 
+Een `.mdc` artifact mag groter zijn dan de bronprompt, omdat metadata, hashes en
+schema/config-verwijzingen worden toegevoegd. Beschouw de `.md` of `.md.j2`
+input nog steeds als inhoudelijk goede prompt; `promptc` vervangt geen
+promptreview.
+
 ## Prompt Sidecars
 
 Voor prompt fixtures en agentprompts mag `promptc` sidecarbestanden naast de

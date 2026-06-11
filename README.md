@@ -75,6 +75,16 @@ De waarde zit vooral in:
 Gebruik dus `.md` of `.md.j2` om prompts te schrijven. Gebruik `.mdc` om prompts
 uit te voeren.
 
+Een `.mdc` artifact kan groter zijn dan de oorspronkelijke `.md`. Dat is
+verwacht: de runtimeversie bevat naast de prompt ook frontmatter, hashes,
+schema/config-verwijzingen en compiler metadata. Groter is dus geen probleem
+zolang de extra inhoud traceerbare runtimecontext is.
+
+De bronprompt blijft wel belangrijk. `promptc` maakt geen slechte of onvolledige
+prompt automatisch goed; de input moet zelf al een goede prompt zijn. Compile
+voegt contract, metadata en reproduceerbaarheid toe, maar vervangt geen prompt
+engineering of inhoudelijke review.
+
 Performance is geen primaire claim. Compiled Markdown kan wel runtime-overhead
 verminderen, omdat template-rendering, sidecar-resolutie, metadata-opbouw en
 hashberekening al tijdens compile time plaatsvinden. De daadwerkelijke winst

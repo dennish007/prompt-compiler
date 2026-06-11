@@ -220,6 +220,17 @@ Compiled Markdown voorkomt dat runtime tooling per ongeluk een verouderde,
 ongeldige of niet-gevalideerde bronprompt uitvoert. De `.mdc` zegt: deze prompt
 is gebouwd uit deze source, met deze config, dit schema en deze compiler.
 
+Een `.mdc` artifact mag groter zijn dan de oorspronkelijke Markdownprompt. Dat
+komt door YAML frontmatter, hashes, schema/config-verwijzingen, compiler
+metadata en eventueel volledig gerenderde template-output. Grootte is daarom op
+zich geen kwaliteitsprobleem; de vraag is of de extra inhoud runtimecontext
+toevoegt die audit en reproductie ondersteunt.
+
+De input blijft de inhoudelijke basis. `promptc` verwacht dat de bronprompt al
+een goede prompt is. Compile voegt traceerbaarheid en contractkoppeling toe,
+maar herstelt geen zwakke instructies, ontbrekende taakdefinitie of slechte
+promptstructuur.
+
 Bij promptwijzigingen moet daarom ook het `.mdc` artifact worden bijgewerkt.
 `compile-all --check` moet later afdwingen dat committed artifacts nog gelijk
 lopen met hun bronnen.
