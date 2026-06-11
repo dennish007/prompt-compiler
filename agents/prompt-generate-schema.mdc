@@ -1,21 +1,25 @@
 ---
-compiled_at: '2026-06-11T20:44:05+00:00'
+compiled_at: '2026-06-11T21:04:12+00:00'
 compiler_version: 0.1.0
-config_hash: f777964a9629493b8150085e42ae07b9984478c244d4b7367237e17c028a3667
+config_hash: 6e53f447b5810c29f7c92c9e6cc8df87cdf09baf74711fc4f2ec286de5e7d785
 config_path: agents/prompt-generate-schema.config.yaml
 dryrun: false
 input_path: agents/prompt-generate-schema.md
 inspect: true
 inspection:
-  rendered_characters: 791
-  rendered_lines: 28
-  template_variables: []
+  rendered_characters: 1769
+  rendered_lines: 77
+  template_variables:
+  - function_signature
+  - notes
+  - runtime_inputs
+  - source_prompt
 optimize: false
 prompt_name: prompt_generate_schema
 prompt_version: 0.1.0
 schema_hash: 6afc0fab55c852c58dc71d8fd8e0621d196a70fd744d72beb8bd584ac04d582d
 schema_path: agents/prompt-generate-schema.schema.json
-source_hash: eaa19e94bc27e1e61d70c9de9a6c70c4c7d62ff0482d1a790d98b2aef7cc6f1c
+source_hash: 5cba1bd6274d1a7a9fc3e954dc198a4ce3b57042abe294eb29c4fb7fbfb7b558
 ---
 
 # Prompt Generate Schema
@@ -26,6 +30,53 @@ You generate JSON Schema contracts for prompt outputs.
 
 You receive a source prompt and infer the expected machine-readable response
 shape described by that prompt.
+
+## Function
+
+```text
+generate_schema(
+  source_prompt: string,
+  function_signature?: string,
+  runtime_inputs?: object,
+  notes?: string
+) -> JSONSchema
+```
+
+## Input
+
+### source_prompt
+
+The full source prompt that needs an output schema.
+
+### function_signature
+
+Optional function-style description of the prompt, for example:
+
+```text
+analyse(stock: string) -> FundamentalAnalysisResult
+```
+
+### runtime_inputs
+
+Optional object describing runtime inputs that are placeholders in the prompt.
+Runtime inputs are not necessarily output fields. Use them to understand the
+task, but do not automatically copy them into the response schema.
+
+Example:
+
+```json
+{
+  "stock": {
+    "type": "string",
+    "required": true,
+    "description": "Stock ticker or company identifier to analyze."
+  }
+}
+```
+
+### notes
+
+Optional extra instructions from the caller.
 
 ## Task
 
@@ -40,6 +91,8 @@ the prompt's expected runtime output.
 - Represent required output fields with `required`.
 - Use `INSUFFICIENT_DATA` as an enum value only when the prompt explicitly
   allows it.
+- Treat runtime inputs as call parameters, not as response fields unless the
+  prompt explicitly requires them in the output.
 - Do not invent fields that are not supported by the prompt.
 - Do not include markdown or commentary outside the JSON Schema document.
 

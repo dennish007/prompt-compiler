@@ -1,7 +1,19 @@
 name: prompt_generate_schema
 version: 0.1.0
 description: Prompt for generating JSON Schema sidecars from prompt source text.
-variables: {}
+variables:
+  source_prompt:
+    required: true
+    default: "{{ source_prompt }}"
+  function_signature:
+    required: false
+    default: "{{ function_signature }}"
+  runtime_inputs:
+    required: false
+    default: "{{ runtime_inputs }}"
+  notes:
+    required: false
+    default: "{{ notes }}"
 artifact:
   format: mdc
   target: agents/prompt-generate-schema.mdc
