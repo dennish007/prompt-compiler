@@ -1,51 +1,187 @@
 # Prompt Compiler
 
-Status: eerste werkende opzet
+Contract-first Python CLI voor het compileren van promptbronnen naar
+reproduceerbare `.mdc` runtime-artifacts.
 
-`prompt-compiler` is een contract-first Python CLI voor het samenstellen,
-valideren en exporteren van promptbronnen naar herbruikbare `.mdc`
-runtime-artifacts.
+`promptc` behandelt prompts als software: source prompt, config en schema zijn
+de bronbestanden; de `.mdc` output is het gegenereerde runtime-artifact dat door
+agent- of orchestration-tools gebruikt kan worden.
 
-De projectopzet volgt de CLI-richtlijnen uit `../Tools`:
+## Status
 
-- Python 3.11 of nieuwer;
-- Typer voor de commandline-interface;
-- PyYAML met `safe_load()` voor YAML-contracten;
-- Pydantic voor typed contract- en inputvalidatie;
-- JSON naar stdout voor machineleesbare resultaten;
-- stderr alleen voor diagnostiek;
-- voorspelbare exit codes;
-- dependencies in `pyproject.toml`;
-- installs via `uv` binnen `.venv`;
-- unit tests en systeemtests.
+Eerste werkende opzet.
 
-Tijdens ontwikkeling is `../Tools` alleen een referentie voor de guidelines. Dit
-project hergebruikt geen convertertools of andere runtime tooling uit die repo.
-Bij oplevering wordt de compiler zelf in de Tools repo ondergebracht.
+Aanwezig:
 
-## Scope
+- Markdown en Jinja2 Markdown prompt compilation;
+- sidecar discovery voor config, schema en output;
+- `.mdc` output met YAML frontmatter;
+- hashes voor source, config en schema;
+- compiler version en compile timestamp;
+- JSON stdout en diagnostics via stderr;
+- unit tests en systeemtests met Markdown fixtures.
 
-De eerste werkende opzet compileert bronbestanden uit `agents/`, `configs/` en
-`schemas/` naar een genormaliseerd `.mdc` artifact in `compiled/`.
+Nog niet aanwezig:
 
-Niet in de eerste versie:
-
-- remote registry-publicatie;
-- secretsbeheer;
+- `compile-all`;
+- `compile-all --check`;
+- schema-generatie binnen `promptc`;
 - modeluitvoering;
-- automatische evaluatie van promptkwaliteit.
+- remote registry-publicatie.
+
+## Waarom
+
+Prompts worden vaak direct als losse Markdown gebruikt. Dit project maakt daar
+een expliciete buildstap van:
+
+```text
+source prompt
+  + config
+  + JSON schema
+  -> promptc compile
+  -> .mdc runtime artifact
+```
+
+Daarmee worden prompt-runs reproduceerbaar, diffbaar en traceerbaar.
+
+## Installatie
+
+Gebruik altijd `uv` binnen de lokale `.venv`.
+
+```text
+uv venv .venv
+source .venv/bin/activate
+uv pip install -e ".[dev]"
+```
+
+## Quickstart
+
+Compileer de FA-agent fixture:
+
+```text
+promptc compile --agent tests/fixtures/markdown/fa_agent/prompt-fa-agent.md
+```
+
+Omdat de sidecars naast de prompt staan, leidt `promptc` deze paden af:
+
+```text
+tests/fixtures/markdown/fa_agent/prompt-fa-agent.config.yaml
+tests/fixtures/markdown/fa_agent/prompt-fa-agent.schema.json
+tests/fixtures/markdown/fa_agent/prompt-fa-agent.mdc
+```
+
+Voor inspectie zonder output te schrijven:
+
+```text
+promptc compile --agent tests/fixtures/markdown/fa_agent/prompt-fa-agent.md --dryrun --inspect
+```
+
+## Commands
+
+### Compile
+
+```text
+promptc compile --agent <prompt.md>
+```
+
+Expliciete paden kunnen ook:
+
+```text
+promptc compile \
+  --agent agents/risk_agent.md \
+  --config configs/risk_agent.yaml \
+  --schema schemas/risk_verdict.schema.json \
+  --output compiled/risk_agent.mdc
+```
+
+Opties:
+
+- `--optimize`: normaliseer de gerenderde prompt voor runtime;
+- `--inspect`: voeg inspectiemetadata toe aan JSON stdout;
+- `--dry-run` of `--dryrun`: valideer en render zonder `.mdc` te schrijven.
+
+### Validate
+
+```text
+promptc validate --agent <prompt.md>
+```
+
+`validate` gebruikt dezelfde sidecar discovery als `compile`, maar schrijft geen
+artifact.
+
+## Sidecar Convention
+
+Voor een prompt:
+
+```text
+prompt-fa-agent.md
+```
+
+verwacht `promptc` standaard:
+
+```text
+prompt-fa-agent.config.yaml
+prompt-fa-agent.schema.json
+prompt-fa-agent.mdc
+```
+
+Bij een `.md.j2` template wordt dezelfde basisnaam gebruikt:
+
+```text
+risk-agent.md.j2
+risk-agent.config.yaml
+risk-agent.schema.json
+risk-agent.mdc
+```
+
+## MDC Output
+
+Een `.mdc` artifact bestaat uit YAML frontmatter gevolgd door de gerenderde
+prompttekst.
+
+Voorbeeld:
+
+```yaml
+---
+agent_path: tests/fixtures/markdown/fa_agent/prompt-fa-agent.md
+compiled_at: '2026-06-11T20:32:55+00:00'
+compiler_version: 0.1.0
+config_hash: c238ff78cf3a3caa6962ab3707844b41374177ad94e1429d7b261bd7dcac5db0
+config_path: tests/fixtures/markdown/fa_agent/prompt-fa-agent.config.yaml
+schema_hash: 8e5ef3b4f6f46b342f81c4482a14f9b068194965cb99ca737778bd30c9db751d
+schema_path: tests/fixtures/markdown/fa_agent/prompt-fa-agent.schema.json
+source_hash: fc90f0e501fa5eef06a8a91c218bab1b08c15ee0608b61eb21e3857a5b815e72
+---
+```
+
+stdout blijft machineleesbare JSON. De promptinhoud zelf gaat naar het `.mdc`
+bestand, niet naar stdout.
+
+## Schema Generatie
+
+`promptc` leidt schema's niet semantisch af uit prompttekst. Als daarvoor Codex
+of een andere agentstap nodig is, valt die stap buiten `promptc`.
+
+Deze repo bevat wel een compileerbare prompt voor die externe stap:
+
+```text
+agents/prompt-generate-schema.md
+agents/prompt-generate-schema.mdc
+```
+
+De gegenereerde schema-output wordt daarna als `<prompt>.schema.json` sidecar
+opgeslagen en door `promptc` gebruikt.
 
 ## Projectstructuur
 
 ```text
+agents/
+  prompt-generate-schema.md
+  prompt-generate-schema.mdc
 contracts/
   prompt-compiler.v1.yaml
   prompt-compiler.input.schema.json
   prompt-compiler.output.schema.json
-agents/
-configs/
-schemas/
-compiled/
 docs/
   outline.md
 runbook/
@@ -58,38 +194,36 @@ tests/
   unit/
 ```
 
-## Command
+## Tests En Checks
+
+De testset heeft twee lagen:
+
+- unit tests voor pure functies, modelgedrag, rendering en hashing;
+- systeemtests voor CLI-flow en fixture-runs.
+
+Draai:
 
 ```text
-promptc compile --agent agents/risk_agent.md --config configs/risk_agent.yaml --schema schemas/risk_verdict.schema.json --output compiled/risk_agent.mdc
+uv run pytest
+uv run ruff check .
+uv run pyright
 ```
 
-Als prompt-sidecars naast de prompt staan, kan `promptc` paden afleiden:
+## Ontwikkelafspraken
 
-```text
-promptc compile --agent tests/fixtures/markdown/fa_agent/prompt-fa-agent.md
-```
+- Alle Python tooling draait via `uv` in `.venv`.
+- Dependencies staan in `pyproject.toml`, niet in `requirements.txt`.
+- stdout is JSON voor machineverwerking.
+- stderr is alleen voor diagnostics.
+- Secrets worden niet gelogd of naar artifacts geschreven.
+- Bij wijziging van een prompt moet het bijbehorende `.mdc` artifact opnieuw
+  gegenereerd en mee gecommit worden.
 
-Dit gebruikt standaard:
+## Relatie Tot Tools Repo
 
-- `prompt-fa-agent.config.yaml`;
-- `prompt-fa-agent.schema.json`;
-- `prompt-fa-agent.mdc`.
+Tijdens ontwikkeling is `../Tools` alleen referentie voor de contract-first
+CLI-guidelines. `promptc` hergebruikt geen convertertools of runtime tooling uit
+die repo.
 
-Schema's worden niet semantisch door `promptc` uit prompttekst afgeleid. Als dat
-nodig is, kan een externe Codex-stap de compileerbare prompt
-`agents/prompt-generate-schema.md` gebruiken.
-
-Command-uitbreidingen:
-
-- `--optimize`: optimaliseer de gerenderde prompt voor runtime;
-- `--inspect`: geef extra inspectiemetadata terug in JSON stdout;
-- `--dry-run` of `--dryrun`: valideer/render zonder artifact te schrijven.
-
-stdout blijft JSON. De gecompileerde prompt wordt naar een `.mdc` bestand
-geschreven.
-
-## Tests
-
-De testset bestaat uit unit tests en systeemtests. Systeemtests gebruiken
-meerdere Markdown fixtures onder `tests/fixtures/markdown/`.
+Bij oplevering wordt deze compiler zelf in de Tools repo ondergebracht en
+worden contracten, schema's, runbook en registry-entry daar rechtgetrokken.
