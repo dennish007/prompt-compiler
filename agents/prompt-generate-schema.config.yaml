@@ -1,0 +1,7 @@
+name: prompt_generate_schema
+version: 0.1.0
+description: Prompt for generating JSON Schema sidecars from prompt source text.
+variables: {}
+artifact:
+  format: mdc
+  target: agents/prompt-generate-schema.mdc

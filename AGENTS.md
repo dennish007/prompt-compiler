@@ -64,6 +64,31 @@ Runtime artifacts:
 
 Gebruik voor de CLI primair het commando `promptc`.
 
+## Prompt Sidecars
+
+Voor prompt fixtures en agentprompts mag `promptc` sidecarbestanden naast de
+prompt afleiden:
+
+```text
+prompt-fa-agent.md
+prompt-fa-agent.config.yaml
+prompt-fa-agent.schema.json
+prompt-fa-agent.mdc
+```
+
+Bij wijzigingen aan een prompt moet de bijbehorende `.mdc` opnieuw met
+`promptc compile --agent <prompt.md>` worden gegenereerd en mee worden
+gecommit. Systeemtests moeten bewijzen dat de compile-output wijzigt wanneer de
+bronprompt wijzigt.
+
+Schema-inhoud hoort bij de promptcompiler-flow. In deze eerste opzet gebruikt
+`promptc` een expliciete schema-sidecar.
+
+Als semantische schema-afleiding uit prompttekst nodig is, gebeurt dat buiten
+`promptc`, bijvoorbeeld via Codex. `promptc` beheert daarvoor alleen de
+compileerbare prompt `agents/prompt-generate-schema.md` en het bijbehorende
+`.mdc` artifact.
+
 ## Testafspraak
 
 Beperk tests tot twee lagen:

@@ -52,6 +52,16 @@ De bronbestanden beschrijven minimaal:
 - `schemas/*.schema.json`: formele outputverwachting voor runtime gebruik;
 - `compiled/*.mdc`: gegenereerd en geversioneerd runtime-artifact.
 
+Voor fixtures mag dezelfde informatie ook als sidecars naast de prompt staan:
+
+- `<prompt>.config.yaml`;
+- `<prompt>.schema.json`;
+- `<prompt>.mdc`.
+
+Schema-generatie uit prompttekst is geen interne `promptc`-functie. Als daar
+Codex voor nodig is, gebruikt de workflow een aparte compileerbare prompt:
+`agents/prompt-generate-schema.md`.
+
 ## Outputmodel
 
 stdout bevat JSON met minimaal:

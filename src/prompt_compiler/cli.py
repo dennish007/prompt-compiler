@@ -23,9 +23,18 @@ app = typer.Typer(no_args_is_help=True)
 @app.command(name="compile")
 def compile_command(
     agent_path: Annotated[str, typer.Option("--agent", help="Path to the source prompt markdown.")],
-    config_path: Annotated[str, typer.Option("--config", help="Path to the prompt config YAML.")],
-    schema_path: Annotated[str, typer.Option("--schema", help="Path to the runtime output schema.")],
-    output_path: Annotated[str, typer.Option("--output", help="Path for the compiled .mdc artifact.")],
+    config_path: Annotated[
+        str | None,
+        typer.Option("--config", help="Path to the prompt config YAML. Defaults to <agent>.config.yaml."),
+    ] = None,
+    schema_path: Annotated[
+        str | None,
+        typer.Option("--schema", help="Path to the runtime output schema. Defaults to <agent>.schema.json."),
+    ] = None,
+    output_path: Annotated[
+        str | None,
+        typer.Option("--output", help="Path for the compiled .mdc artifact. Defaults to <agent>.mdc."),
+    ] = None,
     optimize: Annotated[
         bool,
         typer.Option("--optimize", help="Normalize and optimize rendered prompt output."),
@@ -37,11 +46,12 @@ def compile_command(
     ] = False,
 ) -> None:
     """Compile a Markdown or Jinja2 Markdown prompt into an .mdc artifact."""
+    agent = Path(agent_path)
     request = CompileRequest(
-        agent_path=Path(agent_path),
-        config_path=Path(config_path),
-        schema_path=Path(schema_path),
-        output_path=Path(output_path),
+        agent_path=agent,
+        config_path=Path(config_path) if config_path is not None else _sidecar_path(agent, ".config.yaml"),
+        schema_path=Path(schema_path) if schema_path is not None else _sidecar_path(agent, ".schema.json"),
+        output_path=Path(output_path) if output_path is not None else _sidecar_path(agent, ".mdc"),
         options=CompileOptions(optimize=optimize, inspect=inspect, dryrun=dryrun),
     )
     try:
@@ -64,14 +74,21 @@ def compile_command(
 @app.command()
 def validate(
     agent_path: Annotated[str, typer.Option("--agent", help="Path to the source prompt markdown.")],
-    config_path: Annotated[str, typer.Option("--config", help="Path to the prompt config YAML.")],
-    schema_path: Annotated[str, typer.Option("--schema", help="Path to the runtime output schema.")],
+    config_path: Annotated[
+        str | None,
+        typer.Option("--config", help="Path to the prompt config YAML. Defaults to <agent>.config.yaml."),
+    ] = None,
+    schema_path: Annotated[
+        str | None,
+        typer.Option("--schema", help="Path to the runtime output schema. Defaults to <agent>.schema.json."),
+    ] = None,
 ) -> None:
     """Validate prompt sources without writing an artifact."""
+    agent = Path(agent_path)
     request = CompileRequest(
-        agent_path=Path(agent_path),
-        config_path=Path(config_path),
-        schema_path=Path(schema_path),
+        agent_path=agent,
+        config_path=Path(config_path) if config_path is not None else _sidecar_path(agent, ".config.yaml"),
+        schema_path=Path(schema_path) if schema_path is not None else _sidecar_path(agent, ".schema.json"),
         output_path=Path(""),
         options=CompileOptions(dryrun=True),
     )
@@ -96,6 +113,11 @@ def _echo_json(payload: dict[str, object]) -> None:
 
 def _echo_error(message: str) -> None:
     typer.echo(message, err=True, file=sys.stderr)
+
+
+def _sidecar_path(agent_path: Path, suffix: str) -> Path:
+    base_name = agent_path.name.removesuffix(".md.j2") if agent_path.name.endswith(".md.j2") else agent_path.stem
+    return agent_path.with_name(f"{base_name}{suffix}")
 
 
 def main() -> None:

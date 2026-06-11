@@ -20,6 +20,13 @@ Generated artifact:
 
 - `compiled/*.mdc`: gecompileerd, geversioneerd runtime-artifact.
 
+Voor fixtures en compacte agentmappen ondersteunt `promptc` ook sidecars naast
+de prompt:
+
+- `<prompt>.config.yaml`;
+- `<prompt>.schema.json`;
+- `<prompt>.mdc`.
+
 ## Compile Flow
 
 ```text
@@ -121,6 +128,28 @@ Eerste commandset:
 - `promptc compile-all`;
 - `promptc compile-all --check`;
 - `promptc contract --format json`.
+
+Wanneer `--config`, `--schema` of `--output` ontbreken, leidt `promptc` deze af
+van het agentpad. Voor `prompt-fa-agent.md` worden dat:
+
+- `prompt-fa-agent.config.yaml`;
+- `prompt-fa-agent.schema.json`;
+- `prompt-fa-agent.mdc`.
+
+## Schema Generatie
+
+`promptc` doet geen semantische schema-afleiding uit prompttekst. Wanneer een
+schema uit een prompt moet worden ontworpen, gebeurt dat buiten `promptc`,
+bijvoorbeeld met Codex.
+
+Voor die externe stap beheert deze repo wel een compileerbare prompt:
+
+- source: `agents/prompt-generate-schema.md`;
+- artifact: `agents/prompt-generate-schema.mdc`.
+
+De uitkomst van die externe schema-generatiestap wordt daarna als
+`<prompt>.schema.json` sidecar naast de doelprompt opgeslagen en door `promptc`
+gebruikt tijdens compile en validate.
 
 `compile` is het hoofdcommando. Het ondersteunt deze uitbreidingsflags:
 

@@ -64,6 +64,22 @@ tests/
 promptc compile --agent agents/risk_agent.md --config configs/risk_agent.yaml --schema schemas/risk_verdict.schema.json --output compiled/risk_agent.mdc
 ```
 
+Als prompt-sidecars naast de prompt staan, kan `promptc` paden afleiden:
+
+```text
+promptc compile --agent tests/fixtures/markdown/fa_agent/prompt-fa-agent.md
+```
+
+Dit gebruikt standaard:
+
+- `prompt-fa-agent.config.yaml`;
+- `prompt-fa-agent.schema.json`;
+- `prompt-fa-agent.mdc`.
+
+Schema's worden niet semantisch door `promptc` uit prompttekst afgeleid. Als dat
+nodig is, kan een externe Codex-stap de compileerbare prompt
+`agents/prompt-generate-schema.md` gebruiken.
+
 Command-uitbreidingen:
 
 - `--optimize`: optimaliseer de gerenderde prompt voor runtime;

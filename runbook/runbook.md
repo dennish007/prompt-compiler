@@ -16,6 +16,12 @@ uv pip install -e ".[dev]"
 promptc compile --agent agents/risk_agent.md --config configs/risk_agent.yaml --schema schemas/risk_verdict.schema.json --output compiled/risk_agent.mdc
 ```
 
+Met sidecars naast de prompt:
+
+```text
+promptc compile --agent tests/fixtures/markdown/fa_agent/prompt-fa-agent.md
+```
+
 Voor controle zonder write:
 
 ```text

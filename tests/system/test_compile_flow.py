@@ -102,10 +102,6 @@ def test_compile_fa_agent_fixture_preserves_forbidden_behaviour(tmp_path: Path) 
             "compile",
             "--agent",
             str(fixture / "prompt-fa-agent.md"),
-            "--config",
-            str(fixture / "config.yaml"),
-            "--schema",
-            str(fixture / "schema.schema.json"),
             "--output",
             str(output_path),
             "--optimize",
@@ -120,3 +116,27 @@ def test_compile_fa_agent_fixture_preserves_forbidden_behaviour(tmp_path: Path) 
     assert "Return JSON only." in compiled
     payload = json.loads(result.stdout)
     assert payload["metadata"]["prompt_name"] == "fa_agent"
+
+
+def test_compile_defaults_to_agent_sidecars(tmp_path: Path) -> None:
+    fixture = FIXTURES / "fa_agent"
+    prompt_path = tmp_path / "prompt-fa-agent.md"
+    config_path = tmp_path / "prompt-fa-agent.config.yaml"
+    schema_path = tmp_path / "prompt-fa-agent.schema.json"
+    output_path = tmp_path / "prompt-fa-agent.mdc"
+
+    prompt_path.write_text((fixture / "prompt-fa-agent.md").read_text(encoding="utf-8"), encoding="utf-8")
+    config_path.write_text((fixture / "prompt-fa-agent.config.yaml").read_text(encoding="utf-8"), encoding="utf-8")
+    schema_path.write_text((fixture / "prompt-fa-agent.schema.json").read_text(encoding="utf-8"), encoding="utf-8")
+
+    first = CliRunner().invoke(app, ["compile", "--agent", str(prompt_path)])
+    first_output = output_path.read_text(encoding="utf-8")
+
+    prompt_path.write_text(prompt_path.read_text(encoding="utf-8") + "\n\nUpdate marker.\n", encoding="utf-8")
+    second = CliRunner().invoke(app, ["compile", "--agent", str(prompt_path)])
+    second_output = output_path.read_text(encoding="utf-8")
+
+    assert first.exit_code == 0
+    assert second.exit_code == 0
+    assert "Update marker." in second_output
+    assert first_output != second_output
