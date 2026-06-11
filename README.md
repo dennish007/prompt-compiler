@@ -19,6 +19,9 @@ De projectopzet volgt de CLI-richtlijnen uit `../Tools`:
 - installs via `uv` binnen `.venv`;
 - minimaal unit tests, CLI-tests en contracttests.
 
+`../Tools` is alleen een referentie voor de guidelines. Dit project hergebruikt
+geen convertertools of andere runtime tooling uit die repo.
+
 ## Voorlopige Scope
 
 De eerste versie compileert bronbestanden uit `agents/`, `configs/` en

@@ -56,7 +56,8 @@ Development:
 - `ruff`: linting;
 - `pyright`: typecheck.
 
-Alle installaties lopen via `uv` binnen `.venv`.
+Alle Python tooling wordt in de project-`.venv` geïnstalleerd via `uv`. De tool
+leunt niet op Python packages, CLIs of virtuele omgevingen uit `../Tools`.
 
 ## Jinja2 Rol
 
@@ -76,16 +77,17 @@ schemas/risk_verdict.schema.json
 compiled/risk_agent.mdc
 ```
 
-## Markdown Conversie
+## Scopegrens
 
-`promptc` converteert zelf geen PDF, DOCX of PPTX naar Markdown.
+`../Tools` is alleen een referentie voor de contract-first CLI-guidelines.
 
-Upstream preprocessors uit `../Tools` blijven daarvoor verantwoordelijk:
+`promptc` hergebruikt geen andere tooling uit `../Tools`, ook geen
+convertertools. Er is dus geen runtime-afhankelijkheid op externe CLI-tools uit
+de Tools repo.
 
-- `PDF2MD`, command `pdf-to-md`: PDF naar Markdown;
-- `office-to-markdown`, command `office-to-markdown`: DOCX/PPTX naar Markdown.
-
-Daarna kan `promptc` de geproduceerde Markdown als source prompt gebruiken.
+De eerste versie ondersteunt alleen promptbronnen die al als Markdown of
+Jinja2-Markdown-template in deze repo staan. Dit houdt de afhankelijkheden klein
+en de compiler reproduceerbaar binnen de eigen `.venv`.
 
 ## MDC Inhoud
 

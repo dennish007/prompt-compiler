@@ -11,6 +11,9 @@ De tool moet klein, testbaar en contract-first blijven. Consumer repos mogen de
 tool aanroepen en versies pinnen, maar de echte CLI-contracten en toolmetadata
 horen bij de tool zelf.
 
+`../Tools` is alleen guideline-referentie. `promptc` hergebruikt geen
+convertertools of andere runtime tooling uit die repo.
+
 ## Kernworkflow
 
 ```text
@@ -84,17 +87,8 @@ Minimaal:
 - check dat stderr geen secrets of grote payloads bevat;
 - unit tests voor pure compileerfuncties.
 
-## Registry Voorstel
+## Afhankelijkheden
 
-Als deze tool naar `../Tools` verhuist of daar geregistreerd wordt, voeg dan een
-entry toe aan `../Tools/registry/tools.yaml` met:
-
-- `id: prompt-compiler`;
-- `tool_type: utility`;
-- `implementation_path`;
-- `runbook_path`;
-- `cli_contract_path`;
-- input- en outputschema's;
-- command `promptc`;
-- runtime Python 3.11, Typer, Pydantic, PyYAML, Jinja2 en jsonschema;
-- expliciet netwerk- en secretsbeleid.
+Alle runtime- en development-afhankelijkheden staan in `pyproject.toml` en
+worden via `uv` in de eigen `.venv` geïnstalleerd. Externe Tools-repo tooling is
+geen onderdeel van de runtime.
