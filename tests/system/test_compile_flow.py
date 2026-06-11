@@ -226,5 +226,7 @@ def test_fa_agent_example_compiles_as_prompt_function(tmp_path: Path) -> None:
     compiled = output_path.read_text(encoding="utf-8")
     assert "analyse(stock: string)" in compiled
     assert "{{ stock }}" in compiled
+    assert "## Output Requirements" not in compiled
+    assert (example / "prompt-fa-agent.input.schema.json").exists()
     payload = json.loads(result.stdout)
     assert payload["metadata"]["inspection"]["template_variables"] == ["stock"]

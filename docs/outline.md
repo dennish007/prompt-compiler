@@ -58,9 +58,10 @@ Voor fixtures mag dezelfde informatie ook als sidecars naast de prompt staan:
 - `<prompt>.schema.json`;
 - `<prompt>.mdc`.
 
+Input- en outputschema's worden door de client geleverd, niet door `promptc`.
 Schema-generatie uit prompttekst is geen interne `promptc`-functie. Als daar
-Codex voor nodig is, gebruikt de workflow een aparte compileerbare prompt:
-`agents/prompt-generate-schema.md`.
+Codex voor nodig is, kan de client de aparte compileerbare prompt
+`agents/prompt-generate-schema.md` gebruiken.
 
 ## Outputmodel
 

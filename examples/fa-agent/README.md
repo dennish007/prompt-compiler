@@ -14,6 +14,7 @@ template that expects `stock` as input.
 ```text
 prompt-fa-agent.md
 prompt-fa-agent.config.yaml
+prompt-fa-agent.input.schema.json
 prompt-fa-agent.schema.json
 prompt-fa-agent.mdc
 ```
@@ -58,6 +59,62 @@ prompt-fa-agent.mdc
 It compiles the prompt function artifact. The runtime system is responsible for
 binding `stock` and calling the model.
 
+## Runtime Input
+
+The runtime input is intentionally small:
+
+```text
+analyse(stock: string)
+```
+
+This input can be represented as JSON:
+
+```json
+{
+  "stock": "AAPL"
+}
+```
+
+The client owns this contract. In this example the client supplies:
+
+```text
+prompt-fa-agent.input.schema.json
+```
+
+Some clients may prefer a Python/Pydantic input block instead of JSON Schema.
+That is a client choice. The important part is that the runtime input contract
+is known before execution. `promptc` does not create this input contract.
+
+## Runtime Output
+
+The runtime output is expected to be a simple verdict-style contract:
+
+```text
+FundamentalAnalysisResult
+```
+
+Conceptually this is the output of:
+
+```text
+analyse(stock: string) -> FundamentalAnalysisResult
+```
+
+The client also owns the output contract. In this example the client supplies it
+as JSON Schema:
+
+```text
+prompt-fa-agent.schema.json
+```
+
+Other clients may model the same contract as a Pydantic output block. That is
+also valid. `promptc` does not create the output contract; it only consumes the
+output schema sidecar so the compiled artifact can be linked to a stable output
+contract through `schema_hash`.
+
+Because input and output contracts are sidecars, the prompt body does not need a
+long final "return JSON only" section. Those requirements belong in the runtime
+contract and schema.
+
 ## Why Not Compile Per Stock
 
 Avoid generating one artifact per ticker, such as:
@@ -70,7 +127,7 @@ prompt-fa-agent-MSFT.mdc
 That would version runtime calls instead of the prompt definition. The prompt
 definition should be stable; `stock` is input to the function call.
 
-## Output Contract
+## Output Contract Sidecar
 
 The expected LLM response is described by:
 

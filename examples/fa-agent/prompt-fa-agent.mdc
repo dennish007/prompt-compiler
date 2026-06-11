@@ -1,5 +1,5 @@
 ---
-compiled_at: '2026-06-11T21:02:21+00:00'
+compiled_at: '2026-06-11T21:08:40+00:00'
 compiler_version: 0.1.0
 config_hash: 3a76cbe62a707685de388406c3f7129fe06aa151f11d48d6bf179d7891b4fd17
 config_path: examples/fa-agent/prompt-fa-agent.config.yaml
@@ -7,8 +7,8 @@ dryrun: false
 input_path: examples/fa-agent/prompt-fa-agent.md
 inspect: true
 inspection:
-  rendered_characters: 2409
-  rendered_lines: 190
+  rendered_characters: 2247
+  rendered_lines: 176
   template_variables:
   - stock
 optimize: false
@@ -16,7 +16,7 @@ prompt_name: fa_agent
 prompt_version: 0.1.0
 schema_hash: 688165e42b039a6f680c0d189d4fa7ea75440c6f8497f9d3c6955b69974735f2
 schema_path: examples/fa-agent/prompt-fa-agent.schema.json
-source_hash: 61b5bef84e2ac1392e2c7004575df2d909a2989f8f5bfb87be6825b477b8e87a
+source_hash: 826c47047eeeafdd409b474ea948634878cd2b3dc94ca76841c53bce6d675c4c
 ---
 
 # FA Agent
@@ -195,17 +195,3 @@ Never provide:
 * trading advice
 
 These decisions belong to Risk Agent and Portfolio Agent.
-
----
-
-## Output Requirements
-
-Return JSON only.
-
-Follow the supplied JSON schema exactly.
-
-No markdown.
-
-No explanations outside JSON.
-
-No additional commentary.

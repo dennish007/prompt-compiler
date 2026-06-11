@@ -261,18 +261,22 @@ van het inputpad. Voor `prompt-fa-agent.md` worden dat:
 
 ## Schema Generatie
 
-`promptc` doet geen semantische schema-afleiding uit prompttekst. Wanneer een
-schema uit een prompt moet worden ontworpen, gebeurt dat buiten `promptc`,
-bijvoorbeeld met Codex.
+`promptc` maakt geen input- of outputschema's. Die contracten worden door de
+client geleverd. `promptc` consumeert het outputschema als sidecar, valideert
+dat het geldige JSON Schema is en neemt de `schema_hash` op in het `.mdc`
+artifact.
+
+Wanneer een schema uit een prompt moet worden ontworpen, gebeurt dat buiten
+`promptc`, bijvoorbeeld met Codex.
 
 Voor die externe stap beheert deze repo wel een compileerbare prompt:
 
 - source: `agents/prompt-generate-schema.md`;
 - artifact: `agents/prompt-generate-schema.mdc`.
 
-De uitkomst van die externe schema-generatiestap wordt daarna als
-`<prompt>.schema.json` sidecar naast de doelprompt opgeslagen en door `promptc`
-gebruikt tijdens compile en validate.
+De door de client goedgekeurde uitkomst van die externe schema-generatiestap
+wordt daarna als `<prompt>.schema.json` sidecar naast de doelprompt opgeslagen
+en door `promptc` gebruikt tijdens compile en validate.
 
 `compile` is het hoofdcommando. Het ondersteunt deze uitbreidingsflags:
 

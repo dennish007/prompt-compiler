@@ -86,8 +86,8 @@ Bij wijzigingen aan een prompt moet de bijbehorende `.mdc` opnieuw met
 gecommit. Systeemtests moeten bewijzen dat de compile-output wijzigt wanneer de
 bronprompt wijzigt.
 
-Schema-inhoud hoort bij de promptcompiler-flow. In deze eerste opzet gebruikt
-`promptc` een expliciete schema-sidecar.
+Schema-inhoud hoort bij de client. `promptc` maakt geen input- of
+outputschema's; het gebruikt een expliciete outputschema-sidecar.
 
 Als semantische schema-afleiding uit prompttekst nodig is, gebeurt dat buiten
 `promptc`, bijvoorbeeld via Codex. `promptc` beheert daarvoor alleen de

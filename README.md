@@ -229,8 +229,12 @@ gebruikt.
 
 ## Schema Generatie
 
-`promptc` leidt schema's niet semantisch af uit prompttekst. Als daarvoor Codex
-of een andere agentstap nodig is, valt die stap buiten `promptc`.
+`promptc` maakt geen input- of outputschema's. Die contracten worden door de
+client geleverd. `promptc` consumeert het outputschema als sidecar, valideert
+dat het geldige JSON Schema is en neemt de `schema_hash` op in de `.mdc`.
+
+Als een client hulp nodig heeft om een outputschema te ontwerpen, valt die stap
+buiten `promptc`. Dat kan bijvoorbeeld met Codex of een andere agentstap.
 
 Deze repo bevat wel een compileerbare prompt voor die externe stap:
 
@@ -239,8 +243,8 @@ agents/prompt-generate-schema.md
 agents/prompt-generate-schema.mdc
 ```
 
-De gegenereerde schema-output wordt daarna als `<prompt>.schema.json` sidecar
-opgeslagen en door `promptc` gebruikt.
+De door de client goedgekeurde schema-output wordt daarna als
+`<prompt>.schema.json` sidecar opgeslagen en door `promptc` gebruikt.
 
 ## Projectstructuur
 

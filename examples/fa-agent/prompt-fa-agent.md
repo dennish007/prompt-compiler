@@ -174,17 +174,3 @@ Never provide:
 * trading advice
 
 These decisions belong to Risk Agent and Portfolio Agent.
-
----
-
-## Output Requirements
-
-Return JSON only.
-
-Follow the supplied JSON schema exactly.
-
-No markdown.
-
-No explanations outside JSON.
-
-No additional commentary.
