@@ -75,6 +75,13 @@ De waarde zit vooral in:
 Gebruik dus `.md` of `.md.j2` om prompts te schrijven. Gebruik `.mdc` om prompts
 uit te voeren.
 
+Performance is geen primaire claim. Compiled Markdown kan wel runtime-overhead
+verminderen, omdat template-rendering, sidecar-resolutie, metadata-opbouw en
+hashberekening al tijdens compile time plaatsvinden. De daadwerkelijke winst
+hangt af van promptgrootte, templatecomplexiteit en hoe vaak de runtime prompts
+laadt. Behandel performance daarom als een mogelijk secundair voordeel dat met
+benchmarks moet worden onderbouwd.
+
 ## Installatie
 
 Gebruik altijd `uv` binnen de lokale `.venv`.

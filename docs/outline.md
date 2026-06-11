@@ -91,6 +91,10 @@ Gewone Markdown is bronmateriaal voor mensen. `.mdc` is het runtime-artifact.
 
 Daarmee is zichtbaar welke promptversie werkelijk is uitgevoerd.
 
+Performance kan een secundair voordeel zijn doordat renderen, sidecar-resolutie,
+metadata-opbouw en hashberekening naar compile time verschuiven. Dit is geen
+harde claim zonder benchmark.
+
 ## Exit Codes
 
 - `0`: success;

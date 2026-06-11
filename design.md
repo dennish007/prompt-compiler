@@ -224,6 +224,13 @@ Bij promptwijzigingen moet daarom ook het `.mdc` artifact worden bijgewerkt.
 `compile-all --check` moet later afdwingen dat committed artifacts nog gelijk
 lopen met hun bronnen.
 
+Performance is een mogelijk secundair voordeel, geen basisclaim. Een runtime die
+direct `.mdc` laadt, hoeft niet opnieuw sidecars te vinden, Jinja2 te renderen,
+hashes te berekenen of metadata samen te stellen. Voor kleine prompts zal dit
+waarschijnlijk weinig uitmaken; bij grote templates, veel prompts of frequente
+agentstarts kan het meetbaar worden. Dit moet met benchmarks worden bewezen
+voordat performance als primaire reden wordt gebruikt.
+
 ## Commands
 
 Eerste commandset:
