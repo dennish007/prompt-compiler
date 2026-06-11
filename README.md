@@ -1,8 +1,8 @@
 # Prompt Compiler
 
-Status: outline
+Status: eerste werkende opzet
 
-`prompt-compiler` wordt een contract-first Python CLI voor het samenstellen,
+`prompt-compiler` is een contract-first Python CLI voor het samenstellen,
 valideren en exporteren van promptbronnen naar herbruikbare `.mdc`
 runtime-artifacts.
 
@@ -17,16 +17,16 @@ De projectopzet volgt de CLI-richtlijnen uit `../Tools`:
 - voorspelbare exit codes;
 - dependencies in `pyproject.toml`;
 - installs via `uv` binnen `.venv`;
-- minimaal unit tests, CLI-tests en contracttests.
+- unit tests en systeemtests.
 
 Tijdens ontwikkeling is `../Tools` alleen een referentie voor de guidelines. Dit
 project hergebruikt geen convertertools of andere runtime tooling uit die repo.
 Bij oplevering wordt de compiler zelf in de Tools repo ondergebracht.
 
-## Voorlopige Scope
+## Scope
 
-De eerste versie compileert bronbestanden uit `agents/`, `configs/` en
-`schemas/` naar een genormaliseerd artifact in `compiled/`.
+De eerste werkende opzet compileert bronbestanden uit `agents/`, `configs/` en
+`schemas/` naar een genormaliseerd `.mdc` artifact in `compiled/`.
 
 Niet in de eerste versie:
 

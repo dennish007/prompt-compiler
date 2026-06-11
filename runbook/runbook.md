@@ -1,6 +1,6 @@
 # Prompt Compiler Runbook
 
-Status: draft
+Status: eerste werkende opzet
 
 ## Installatie
 
@@ -14,6 +14,12 @@ uv pip install -e ".[dev]"
 
 ```text
 promptc compile --agent agents/risk_agent.md --config configs/risk_agent.yaml --schema schemas/risk_verdict.schema.json --output compiled/risk_agent.mdc
+```
+
+Voor controle zonder write:
+
+```text
+promptc compile --agent agents/risk_agent.md --config configs/risk_agent.yaml --schema schemas/risk_verdict.schema.json --output compiled/risk_agent.mdc --dryrun --inspect
 ```
 
 ## Contract

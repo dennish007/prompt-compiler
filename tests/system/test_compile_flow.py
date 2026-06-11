@@ -1,0 +1,92 @@
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+from typer.testing import CliRunner
+
+from prompt_compiler.cli import app
+
+
+FIXTURES = Path(__file__).parents[1] / "fixtures" / "markdown"
+
+
+def test_compile_writes_mdc_artifact(tmp_path: Path) -> None:
+    fixture = FIXTURES / "structured_agent"
+    output_path = tmp_path / "structured_agent.mdc"
+
+    result = CliRunner().invoke(
+        app,
+        [
+            "compile",
+            "--agent",
+            str(fixture / "agent.md"),
+            "--config",
+            str(fixture / "config.yaml"),
+            "--schema",
+            str(fixture / "schema.schema.json"),
+            "--output",
+            str(output_path),
+        ],
+    )
+
+    assert result.exit_code == 0
+    assert output_path.exists()
+    assert "source_hash:" in output_path.read_text(encoding="utf-8")
+    payload = json.loads(result.stdout)
+    assert payload["status"] == "ok"
+    assert payload["output_path"] == str(output_path)
+
+
+def test_compile_dryrun_does_not_write_artifact(tmp_path: Path) -> None:
+    fixture = FIXTURES / "basic_agent"
+    output_path = tmp_path / "basic_agent.mdc"
+
+    result = CliRunner().invoke(
+        app,
+        [
+            "compile",
+            "--agent",
+            str(fixture / "agent.md"),
+            "--config",
+            str(fixture / "config.yaml"),
+            "--schema",
+            str(fixture / "schema.schema.json"),
+            "--output",
+            str(output_path),
+            "--dryrun",
+            "--inspect",
+        ],
+    )
+
+    assert result.exit_code == 0
+    assert not output_path.exists()
+    payload = json.loads(result.stdout)
+    assert payload["metadata"]["dryrun"] is True
+    assert payload["metadata"]["inspection"]["rendered_lines"] > 0
+
+
+def test_compile_invalid_template_returns_json_error(tmp_path: Path) -> None:
+    fixture = FIXTURES / "invalid_agent"
+    output_path = tmp_path / "invalid_agent.mdc"
+
+    result = CliRunner().invoke(
+        app,
+        [
+            "compile",
+            "--agent",
+            str(fixture / "agent.md.j2"),
+            "--config",
+            str(fixture / "config.yaml"),
+            "--schema",
+            str(fixture / "schema.schema.json"),
+            "--output",
+            str(output_path),
+        ],
+    )
+
+    assert result.exit_code == 2
+    assert "undefined_required" in result.stderr
+    payload = json.loads(result.stdout)
+    assert payload["status"] == "error"
+    assert payload["error"]["code"] == "invalid_input"
