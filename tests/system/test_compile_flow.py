@@ -90,3 +90,33 @@ def test_compile_invalid_template_returns_json_error(tmp_path: Path) -> None:
     payload = json.loads(result.stdout)
     assert payload["status"] == "error"
     assert payload["error"]["code"] == "invalid_input"
+
+
+def test_compile_fa_agent_fixture_preserves_forbidden_behaviour(tmp_path: Path) -> None:
+    fixture = FIXTURES / "fa_agent"
+    output_path = tmp_path / "fa_agent.mdc"
+
+    result = CliRunner().invoke(
+        app,
+        [
+            "compile",
+            "--agent",
+            str(fixture / "prompt-fa-agent.md"),
+            "--config",
+            str(fixture / "config.yaml"),
+            "--schema",
+            str(fixture / "schema.schema.json"),
+            "--output",
+            str(output_path),
+            "--optimize",
+        ],
+    )
+
+    assert result.exit_code == 0
+    compiled = output_path.read_text(encoding="utf-8")
+    assert "# FA Agent" in compiled
+    assert "Never provide:" in compiled
+    assert "* buy recommendation" in compiled
+    assert "Return JSON only." in compiled
+    payload = json.loads(result.stdout)
+    assert payload["metadata"]["prompt_name"] == "fa_agent"

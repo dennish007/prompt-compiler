@@ -1,0 +1,7 @@
+name: fa_agent
+version: 0.1.0
+description: Fundamental Analysis Agent prompt fixture.
+variables: {}
+artifact:
+  format: mdc
+  target: compiled/fa_agent.mdc
