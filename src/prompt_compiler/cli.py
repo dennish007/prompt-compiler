@@ -16,6 +16,15 @@ def compile_command(
     config_path: Annotated[str, typer.Option("--config", help="Path to the prompt config YAML.")],
     schema_path: Annotated[str, typer.Option("--schema", help="Path to the runtime output schema.")],
     output_path: Annotated[str, typer.Option("--output", help="Path for the compiled .mdc artifact.")],
+    optimize: Annotated[
+        bool,
+        typer.Option("--optimize", help="Normalize and optimize rendered prompt output."),
+    ] = False,
+    inspect: Annotated[bool, typer.Option("--inspect", help="Include inspection metadata in JSON stdout.")] = False,
+    dryrun: Annotated[
+        bool,
+        typer.Option("--dry-run", "--dryrun", help="Validate and render without writing the .mdc artifact."),
+    ] = False,
 ) -> None:
     """Placeholder command for the first contract-first implementation pass."""
     result = {
@@ -27,6 +36,9 @@ def compile_command(
         "warnings": [],
         "metadata": {
             "config_path": config_path,
+            "dryrun": dryrun,
+            "inspect": inspect,
+            "optimize": optimize,
             "schema_path": schema_path,
         },
         "error": {

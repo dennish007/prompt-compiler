@@ -61,5 +61,11 @@ tests/
 promptc compile --agent agents/risk_agent.md --config configs/risk_agent.yaml --schema schemas/risk_verdict.schema.json --output compiled/risk_agent.mdc
 ```
 
+Command-uitbreidingen:
+
+- `--optimize`: optimaliseer de gerenderde prompt voor runtime;
+- `--inspect`: geef extra inspectiemetadata terug in JSON stdout;
+- `--dry-run` of `--dryrun`: valideer/render zonder artifact te schrijven.
+
 stdout blijft JSON. De gecompileerde prompt wordt naar een `.mdc` bestand
 geschreven.

@@ -122,6 +122,12 @@ Eerste commandset:
 - `promptc compile-all --check`;
 - `promptc contract --format json`.
 
+`compile` is het hoofdcommando. Het ondersteunt deze uitbreidingsflags:
+
+- `--optimize`: render en normaliseer de prompt naar een compacte runtimevorm;
+- `--inspect`: voeg inspectiemetadata toe aan JSON stdout;
+- `--dry-run` en alias `--dryrun`: valideer en render zonder `.mdc` te schrijven.
+
 ## Contractregels
 
 - stdout is machineleesbare JSON;

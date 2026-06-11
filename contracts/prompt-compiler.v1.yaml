@@ -7,6 +7,10 @@ args:
   config_path: ./configs/example_agent.yaml
   schema_path: ./schemas/example.schema.json
   output_path: ./compiled/example_agent.mdc
+options:
+  optimize: false
+  inspect: false
+  dryrun: false
 stdin:
   content_type: none
 stdout:
@@ -25,3 +29,7 @@ examples:
       config_path: configs/risk_agent.yaml
       schema_path: schemas/risk_verdict.schema.json
       output_path: compiled/risk_agent.mdc
+    options:
+      optimize: true
+      inspect: false
+      dryrun: false

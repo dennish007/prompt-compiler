@@ -33,9 +33,15 @@ YAML CLI contract
 ## Eerste Commands
 
 - `promptc compile --agent <agent.md.j2> --config <config.yaml> --schema <schema.json> --output <artifact.mdc>`
+- `promptc compile --agent <agent.md.j2> --config <config.yaml> --schema <schema.json> --output <artifact.mdc> --optimize`
+- `promptc compile --agent <agent.md.j2> --config <config.yaml> --schema <schema.json> --output <artifact.mdc> --inspect`
+- `promptc compile --agent <agent.md.j2> --config <config.yaml> --schema <schema.json> --output <artifact.mdc> --dryrun`
 - `promptc compile-all`
 - `promptc validate --agent <agent.md> --config <config.yaml> --schema <schema.json>`
 - `promptc contract --format json`
+
+`compile` is het hoofdcommando. `--optimize`, `--inspect` en `--dry-run`
+alias `--dryrun` zijn command-uitbreidingen op die compile-flow.
 
 ## Inputmodel
 

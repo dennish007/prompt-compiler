@@ -8,3 +8,12 @@ def test_help_includes_compile_command() -> None:
 
     assert result.exit_code == 0
     assert "compile" in result.stdout
+
+
+def test_compile_help_includes_extension_flags() -> None:
+    result = CliRunner().invoke(app, ["compile", "--help"])
+
+    assert result.exit_code == 0
+    assert "--optimize" in result.stdout
+    assert "--inspect" in result.stdout
+    assert "--dryrun" in result.stdout
