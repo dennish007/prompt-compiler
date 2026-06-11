@@ -3,6 +3,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+from jsonschema import Draft202012Validator
 from typer.testing import CliRunner
 
 from prompt_compiler.cli import app
@@ -116,6 +117,46 @@ def test_compile_fa_agent_fixture_preserves_forbidden_behaviour(tmp_path: Path) 
     assert "Return JSON only." in compiled
     payload = json.loads(result.stdout)
     assert payload["metadata"]["prompt_name"] == "fa_agent"
+
+
+def test_fa_agent_fixture_validates_input_and_output_schema_sidecars() -> None:
+    fixture = FIXTURES / "fa_agent"
+    input_schema = json.loads((fixture / "prompt-fa-agent.input.schema.json").read_text(encoding="utf-8"))
+    output_schema = json.loads((fixture / "prompt-fa-agent.schema.json").read_text(encoding="utf-8"))
+
+    Draft202012Validator.check_schema(input_schema)
+    Draft202012Validator(input_schema).validate({"stock": "AAPL"})
+
+    Draft202012Validator.check_schema(output_schema)
+    Draft202012Validator(output_schema).validate(
+        {
+            "business_quality": {
+                "score": "INSUFFICIENT_DATA",
+                "summary": "INSUFFICIENT_DATA",
+                "evidence": ["INSUFFICIENT_DATA"],
+            },
+            "financial_quality": {
+                "summary": "INSUFFICIENT_DATA",
+                "evidence": ["INSUFFICIENT_DATA"],
+            },
+            "valuation": {
+                "rating": "INSUFFICIENT_DATA",
+                "evidence": ["INSUFFICIENT_DATA"],
+            },
+            "growth_outlook": {
+                "summary": "INSUFFICIENT_DATA",
+                "evidence": ["INSUFFICIENT_DATA"],
+            },
+            "risk_factors": [
+                {
+                    "category": "business",
+                    "rank": "INSUFFICIENT_DATA",
+                    "evidence": ["INSUFFICIENT_DATA"],
+                }
+            ],
+            "confidence_level": "LOW",
+        }
+    )
 
 
 def test_compile_defaults_to_agent_sidecars(tmp_path: Path) -> None:
