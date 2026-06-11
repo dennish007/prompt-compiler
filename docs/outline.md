@@ -19,14 +19,14 @@ YAML CLI contract
    -> Pydantic model_validate()
    -> promptbronnen laden
    -> input valideren
-   -> promptdelen samenstellen
+   -> Jinja2 template renderen
    -> .mdc outputbestand schrijven
    -> JSON stdout / stderr diagnostics / exit code
 ```
 
 ## Eerste Commands
 
-- `promptc compile --agent <agent.md> --config <config.yaml> --schema <schema.json> --output <artifact.mdc>`
+- `promptc compile --agent <agent.md.j2> --config <config.yaml> --schema <schema.json> --output <artifact.mdc>`
 - `promptc compile-all`
 - `promptc validate --agent <agent.md> --config <config.yaml> --schema <schema.json>`
 - `promptc contract --format json`
@@ -35,7 +35,7 @@ YAML CLI contract
 
 De bronbestanden beschrijven minimaal:
 
-- `agents/*.md`: source prompt per agent;
+- `agents/*.md` of `agents/*.md.j2`: source prompt of Jinja2-template per agent;
 - `configs/*.yaml`: metadata, variabelen, model/runtime hints en compile-opties;
 - `schemas/*.schema.json`: formele outputverwachting voor runtime gebruik;
 - `compiled/*.mdc`: gegenereerd en geversioneerd runtime-artifact.
@@ -68,7 +68,7 @@ De promptinhoud zelf gaat naar het `.mdc` outputbestand, niet naar stdout.
 - `cli.py`: Typer entrypoint en command parsing;
 - `contract.py`: laden en valideren van het CLI-contract;
 - `models.py`: Pydantic modellen voor agentconfig, output en contract;
-- `compiler.py`: pure compileerlogica;
+- `compiler.py`: pure compileer- en renderlogica;
 - `io.py`: bestandspaden, lezen en schrijven;
 - `result.py`: JSON-resultaatmodellen en exit-code mapping.
 
@@ -96,5 +96,5 @@ entry toe aan `../Tools/registry/tools.yaml` met:
 - `cli_contract_path`;
 - input- en outputschema's;
 - command `promptc`;
-- runtime Python 3.11, Typer, Pydantic en PyYAML;
+- runtime Python 3.11, Typer, Pydantic, PyYAML, Jinja2 en jsonschema;
 - expliciet netwerk- en secretsbeleid.
