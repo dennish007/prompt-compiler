@@ -1,0 +1,7 @@
+name: structured_agent
+version: 0.1.0
+description: Multi-section Markdown prompt fixture.
+variables: {}
+artifact:
+  format: mdc
+  target: compiled/structured_agent.mdc

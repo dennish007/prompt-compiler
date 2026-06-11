@@ -53,6 +53,9 @@ runbook/
 src/
   prompt_compiler/
 tests/
+  fixtures/markdown/
+  system/
+  unit/
 ```
 
 ## Command
@@ -69,3 +72,8 @@ Command-uitbreidingen:
 
 stdout blijft JSON. De gecompileerde prompt wordt naar een `.mdc` bestand
 geschreven.
+
+## Tests
+
+De testset bestaat uit unit tests en systeemtests. Systeemtests gebruiken
+meerdere Markdown fixtures onder `tests/fixtures/markdown/`.

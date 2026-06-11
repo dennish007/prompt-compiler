@@ -33,7 +33,7 @@ Volg de contract-first CLI-guidelines uit `../Tools`:
 - stderr alleen voor diagnostiek;
 - voorspelbare exit codes;
 - dependencies in `pyproject.toml`;
-- minimaal unit tests, CLI-tests en contracttests.
+- unit tests en systeemtests.
 
 Gebruik `../Tools` tijdens ontwikkeling alleen als guideline-referentie.
 Hergebruik geen convertertools of andere runtime tooling uit die repo.
@@ -63,3 +63,14 @@ Runtime artifacts:
 - `compiled/*.mdc`.
 
 Gebruik voor de CLI primair het commando `promptc`.
+
+## Testafspraak
+
+Beperk tests tot twee lagen:
+
+- unit tests voor pure functies en modelgedrag;
+- systeemtests voor CLI-flow en fixture-runs.
+
+Gebruik meerdere Markdown fixtures onder `tests/fixtures/markdown/` naast de
+unit tests. Maak geen aparte derde testlaag voor contracttests of CLI-tests;
+neem dat gedrag mee in systeemtests.

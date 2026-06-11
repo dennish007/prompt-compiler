@@ -86,15 +86,20 @@ De promptinhoud zelf gaat naar het `.mdc` outputbestand, niet naar stdout.
 
 ## Tests
 
-Minimaal:
+De teststrategie heeft twee lagen:
 
-- CLI `--help` test;
-- contractvalidatie-test;
-- succesvolle fixture-run;
-- invalid input failure test;
-- check dat stdout geldige JSON is;
-- check dat stderr geen secrets of grote payloads bevat;
-- unit tests voor pure compileerfuncties.
+- unit tests voor pure compileerfuncties, modelvalidatie, rendering en hashing;
+- systeemtests voor de CLI-flow met echte fixturebestanden.
+
+Systeemtests gebruiken meerdere Markdown fixtures:
+
+- plain Markdown prompt;
+- Jinja2 Markdown prompt met variabelen;
+- gestructureerde multi-section Markdown prompt;
+- invalid Markdown/config/schema combinaties zodra validatie bestaat.
+
+Contractvalidatie, CLI `--help`, stdout JSON, stderr diagnostics en fixture-runs
+vallen onder de systeemtests. Er komt geen aparte derde testlaag.
 
 ## Afhankelijkheden
 

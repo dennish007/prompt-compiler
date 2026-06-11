@@ -1,0 +1,7 @@
+name: basic_agent
+version: 0.1.0
+description: Minimal plain Markdown prompt fixture.
+variables: {}
+artifact:
+  format: mdc
+  target: compiled/basic_agent.mdc

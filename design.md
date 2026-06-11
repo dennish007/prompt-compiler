@@ -135,3 +135,20 @@ Eerste commandset:
 - stderr bevat alleen diagnostiek;
 - secrets worden niet gelogd of naar artifacts geschreven;
 - exit codes zijn voorspelbaar en gedocumenteerd.
+
+## Teststrategie
+
+De testset blijft beperkt tot twee lagen:
+
+- unit tests voor pure functies, modelvalidatie, rendering en hashing;
+- systeemtests voor de CLI-flow met echte fixturebestanden.
+
+Systeemtests gebruiken meerdere Markdown fixtures naast de unit tests:
+
+- plain Markdown prompt;
+- Jinja2 Markdown prompt met variabelen;
+- gestructureerde multi-section Markdown prompt;
+- invalid Markdown/config/schema combinaties zodra validatie bestaat.
+
+Er komt geen aparte contracttest- of CLI-testlaag naast deze twee lagen.
+Contract- en CLI-gedrag vallen onder de systeemtests.

@@ -1,0 +1,16 @@
+name: risk_agent
+version: 0.1.0
+description: Jinja2 prompt fixture with required variables.
+variables:
+  domain:
+    required: true
+    default: trading
+  severity_levels:
+    required: true
+    default:
+      - low
+      - medium
+      - high
+artifact:
+  format: mdc
+  target: compiled/risk_agent.mdc
