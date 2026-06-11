@@ -19,8 +19,9 @@ De projectopzet volgt de CLI-richtlijnen uit `../Tools`:
 - installs via `uv` binnen `.venv`;
 - minimaal unit tests, CLI-tests en contracttests.
 
-`../Tools` is alleen een referentie voor de guidelines. Dit project hergebruikt
-geen convertertools of andere runtime tooling uit die repo.
+Tijdens ontwikkeling is `../Tools` alleen een referentie voor de guidelines. Dit
+project hergebruikt geen convertertools of andere runtime tooling uit die repo.
+Bij oplevering wordt de compiler zelf in de Tools repo ondergebracht.
 
 ## Voorlopige Scope
 

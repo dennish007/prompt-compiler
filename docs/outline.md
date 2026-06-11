@@ -11,8 +11,11 @@ De tool moet klein, testbaar en contract-first blijven. Consumer repos mogen de
 tool aanroepen en versies pinnen, maar de echte CLI-contracten en toolmetadata
 horen bij de tool zelf.
 
-`../Tools` is alleen guideline-referentie. `promptc` hergebruikt geen
-convertertools of andere runtime tooling uit die repo.
+Tijdens ontwikkeling is `../Tools` alleen guideline-referentie. `promptc`
+hergebruikt geen convertertools of andere runtime tooling uit die repo.
+
+Bij oplevering wordt `prompt-compiler` zelf in de Tools repo ondergebracht en
+worden contracten, schema's, runbook en registry-entry daar rechtgetrokken.
 
 ## Kernworkflow
 

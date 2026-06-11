@@ -79,7 +79,8 @@ compiled/risk_agent.mdc
 
 ## Scopegrens
 
-`../Tools` is alleen een referentie voor de contract-first CLI-guidelines.
+Tijdens ontwikkeling is `../Tools` alleen een referentie voor de
+contract-first CLI-guidelines.
 
 `promptc` hergebruikt geen andere tooling uit `../Tools`, ook geen
 convertertools. Er is dus geen runtime-afhankelijkheid op externe CLI-tools uit
@@ -88,6 +89,16 @@ de Tools repo.
 De eerste versie ondersteunt alleen promptbronnen die al als Markdown of
 Jinja2-Markdown-template in deze repo staan. Dit houdt de afhankelijkheden klein
 en de compiler reproduceerbaar binnen de eigen `.venv`.
+
+## Oplevering Naar Tools Repo
+
+Bij oplevering wordt `prompt-compiler` zelf onderdeel van de Tools repo. Dan
+worden de implementatie, CLI-contracten, schema's, runbook en registry-entry
+daar rechtgetrokken volgens de geldende Tools-guidelines.
+
+Ook na die oplevering blijft de dependency-scope minimaal: de compiler gebruikt
+zijn eigen Python dependencies en krijgt geen runtime-afhankelijkheid op andere
+Tools-repo CLI's.
 
 ## MDC Inhoud
 

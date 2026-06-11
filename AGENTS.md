@@ -35,8 +35,11 @@ Volg de contract-first CLI-guidelines uit `../Tools`:
 - dependencies in `pyproject.toml`;
 - minimaal unit tests, CLI-tests en contracttests.
 
-Gebruik `../Tools` alleen als guideline-referentie. Hergebruik geen converter
-tools of andere runtime tooling uit die repo.
+Gebruik `../Tools` tijdens ontwikkeling alleen als guideline-referentie.
+Hergebruik geen convertertools of andere runtime tooling uit die repo.
+
+Bij oplevering wordt deze compiler zelf in de Tools repo ondergebracht. Trek dan
+contracten, schema's, runbook en registry-entry recht volgens de Tools-guidelines.
 
 ## Prompt Compiler Richting
 
