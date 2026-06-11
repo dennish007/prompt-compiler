@@ -130,3 +130,15 @@ examples/fa-agent/
 Dat voorbeeld laat zien hoe je een prompt als typed function call modelleert,
 hoe input en output contracts naast de prompt staan en welke rol de compiled
 `.mdc` heeft bij runtimegebruik.
+
+## Review
+
+Clients kunnen prompts automatisch laten beoordelen tegen deze guideline met:
+
+```text
+agents/prompt-prompt-review.md
+```
+
+Die review-prompt verwacht de source prompt, deze guideline en optioneel de
+function signature, input schema en output schema. De review-output is JSON en
+kan door clients worden gebruikt als pre-compile of pre-commit kwaliteitscheck.

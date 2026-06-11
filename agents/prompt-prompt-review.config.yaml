@@ -1,0 +1,25 @@
+name: prompt_prompt_review
+version: 0.1.0
+description: Prompt for reviewing prompt source against the promptc prompt guideline.
+variables:
+  source_prompt:
+    required: true
+    default: "{{ source_prompt }}"
+  guideline_prompt:
+    required: true
+    default: "{{ guideline_prompt }}"
+  function_signature:
+    required: false
+    default: "{{ function_signature }}"
+  input_schema:
+    required: false
+    default: "{{ input_schema }}"
+  output_schema:
+    required: false
+    default: "{{ output_schema }}"
+  notes:
+    required: false
+    default: "{{ notes }}"
+artifact:
+  format: mdc
+  target: agents/prompt-prompt-review.mdc

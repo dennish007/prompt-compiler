@@ -1,0 +1,166 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PromptReviewReport",
+  "type": "object",
+  "required": [
+    "verdict",
+    "score",
+    "blocking_issues",
+    "warnings",
+    "recommendations",
+    "contract_assessment",
+    "compile_readiness",
+    "evidence_summary",
+    "confidence"
+  ],
+  "properties": {
+    "verdict": {
+      "type": "string",
+      "enum": ["PASS", "PASS_WITH_WARNINGS", "FAIL"]
+    },
+    "score": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "blocking_issues": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/issue"
+      }
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/issue"
+      }
+    },
+    "recommendations": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/recommendation"
+      }
+    },
+    "contract_assessment": {
+      "type": "object",
+      "required": [
+        "function_signature",
+        "runtime_inputs",
+        "input_schema",
+        "output_schema"
+      ],
+      "properties": {
+        "function_signature": {
+          "$ref": "#/$defs/assessment"
+        },
+        "runtime_inputs": {
+          "$ref": "#/$defs/assessment"
+        },
+        "input_schema": {
+          "$ref": "#/$defs/assessment"
+        },
+        "output_schema": {
+          "$ref": "#/$defs/assessment"
+        }
+      },
+      "additionalProperties": false
+    },
+    "compile_readiness": {
+      "type": "object",
+      "required": [
+        "ready",
+        "reason",
+        "requires_config",
+        "requires_output_schema",
+        "requires_runtime_inputs"
+      ],
+      "properties": {
+        "ready": {
+          "type": "boolean"
+        },
+        "reason": {
+          "type": "string"
+        },
+        "requires_config": {
+          "type": "boolean"
+        },
+        "requires_output_schema": {
+          "type": "boolean"
+        },
+        "requires_runtime_inputs": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false
+    },
+    "evidence_summary": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "confidence": {
+      "type": "string",
+      "enum": ["LOW", "MEDIUM", "HIGH"]
+    }
+  },
+  "$defs": {
+    "assessment": {
+      "type": "object",
+      "required": ["status", "evidence"],
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": ["PASS", "WARN", "FAIL", "INSUFFICIENT_DATA"]
+        },
+        "evidence": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "issue": {
+      "type": "object",
+      "required": ["id", "severity", "message", "evidence", "suggested_action"],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "severity": {
+          "type": "string",
+          "enum": ["LOW", "MEDIUM", "HIGH"]
+        },
+        "message": {
+          "type": "string"
+        },
+        "evidence": {
+          "type": "string"
+        },
+        "suggested_action": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "recommendation": {
+      "type": "object",
+      "required": ["id", "message", "rationale", "suggested_action"],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "message": {
+          "type": "string"
+        },
+        "rationale": {
+          "type": "string"
+        },
+        "suggested_action": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

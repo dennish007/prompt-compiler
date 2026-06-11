@@ -270,6 +270,8 @@ De door de client goedgekeurde schema-output wordt daarna als
 agents/
   prompt-generate-schema.md
   prompt-generate-schema.mdc
+  prompt-prompt-review.md
+  prompt-prompt-review.mdc
 contracts/
   prompt-compiler.v1.yaml
   prompt-compiler.input.schema.json
