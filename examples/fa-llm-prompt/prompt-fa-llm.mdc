@@ -1,5 +1,5 @@
 ---
-compiled_at: '2026-06-12T07:50:48+00:00'
+compiled_at: '2026-06-12T07:53:17+00:00'
 compiler_version: 0.1.0
 config_hash: dadfd032c1321d98286b9e44c9b96d37c4051abc3c478a1273c35e94c9618c4e
 config_path: examples/fa-llm-prompt/prompt-fa-llm.config.yaml
@@ -11,7 +11,7 @@ prompt_name: fa_llm_prompt
 prompt_version: 0.1.0
 schema_hash: 6ac0d477cbe1a72004c964f7380b5ae8465f3fbd96ac3f64e5eed687be23f9da
 schema_path: examples/fa-llm-prompt/prompt-fa-llm.schema.json
-source_hash: b484eade5edf2e0eb18ea8e94b0da4851f3553a3f6989b51452ef7546e6b6b71
+source_hash: b844cd23e70e12b4e1294f6f1e4bee092190a66b656762d8d59de36f836836dc
 ---
 
 # FA LLM Prompt
@@ -34,8 +34,9 @@ You are the LLM execution prompt for a Fundamental Analysis Agent.
 The supplied `agentic_prompt` describes the agent responsibility, boundaries,
 forbidden behavior and analysis framework.
 
-This prompt converts that agentic prompt plus runtime data into one concrete LLM
-request.
+This prompt defines the model-facing instructions and context contract. The
+client decides how those instructions and context are represented in the actual
+provider API call.
 
 ## Runtime Inputs
 
@@ -94,14 +95,14 @@ Every evidence item must cite the relevant `resource_id`.
 If the supplied resources do not contain enough evidence for a conclusion,
 return `INSUFFICIENT_DATA` for that conclusion instead of filling gaps.
 
-## Provider Packing Rule
+## Provider Independence Rule
 
-For a portable LLM call, pack the source data into the model context, usually as
-message content.
+This prompt is independent of a specific LLM provider.
 
-Provider-specific APIs may expose separate fields for context, files or
-retrieval results. Those fields are valid only when the provider injects that
-data into the model context for the call.
+The client decides whether the provider call passes the prompt and source data
+as one packed message, separate model-context fields, files, retrieval results
+or another provider-supported structure.
 
-The model cannot use data that is merely attached to an API request but not made
-available as context.
+The only requirement is that the supplied resources must be made available to
+the model as context for the call. The model cannot use data that is merely
+attached to an API request but not exposed to the model context.

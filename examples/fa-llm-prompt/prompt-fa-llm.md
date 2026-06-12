@@ -18,8 +18,9 @@ You are the LLM execution prompt for a Fundamental Analysis Agent.
 The supplied `agentic_prompt` describes the agent responsibility, boundaries,
 forbidden behavior and analysis framework.
 
-This prompt converts that agentic prompt plus runtime data into one concrete LLM
-request.
+This prompt defines the model-facing instructions and context contract. The
+client decides how those instructions and context are represented in the actual
+provider API call.
 
 ## Runtime Inputs
 
@@ -78,14 +79,14 @@ Every evidence item must cite the relevant `resource_id`.
 If the supplied resources do not contain enough evidence for a conclusion,
 return `INSUFFICIENT_DATA` for that conclusion instead of filling gaps.
 
-## Provider Packing Rule
+## Provider Independence Rule
 
-For a portable LLM call, pack the source data into the model context, usually as
-message content.
+This prompt is independent of a specific LLM provider.
 
-Provider-specific APIs may expose separate fields for context, files or
-retrieval results. Those fields are valid only when the provider injects that
-data into the model context for the call.
+The client decides whether the provider call passes the prompt and source data
+as one packed message, separate model-context fields, files, retrieval results
+or another provider-supported structure.
 
-The model cannot use data that is merely attached to an API request but not made
-available as context.
+The only requirement is that the supplied resources must be made available to
+the model as context for the call. The model cannot use data that is merely
+attached to an API request but not exposed to the model context.

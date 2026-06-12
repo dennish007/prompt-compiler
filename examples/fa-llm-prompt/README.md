@@ -44,25 +44,32 @@ examples/fa-agent/prompt-fa-agent.mdc
   + runtime-input.example.json
   + collected Yahoo Finance or filing data
   -> bind prompt-fa-llm.mdc at runtime
-  -> concrete LLM request
+  -> client builds provider-specific model call
   -> JSON matching prompt-fa-llm.schema.json
 ```
 
 The source data is supplied by the client or runtime before the LLM call. The
 model should not search for Yahoo Finance, filings or transcripts itself.
 
-## Packed Or Separate Context
+## LLM Provider Independence
 
-For a portable demo, pack the source data into the LLM prompt/messages. That is
-what `llm-call.packed.example.json` demonstrates.
+This project stays independent of a specific LLM provider. `promptc` compiles
+the reusable prompt artifact; it does not define how NVIDIA or another provider
+expects prompt text, model context, files or tool results in its API.
 
-Some model providers may support separate fields for files, retrieved context or
-tool results. That can be valid, including with NVIDIA-style model gateways, if
-the provider makes that data available to the model as context for the call.
+The client decides how to build the actual model call. Depending on the
+provider, the source data may be:
 
-The important rule is simple: the model can only reason over data that is in its
-context. If a provider-specific field does not inject the data into context, the
-prompt cannot rely on it.
+- packed into one prompt/message payload;
+- supplied through a separate model-context field;
+- attached as provider-supported file or retrieval context;
+- split across multiple messages.
+
+The important rule is simple: the model can only reason over data that the
+provider makes available in the model context for that call.
+
+`llm-call.packed.example.json` demonstrates a portable packed-message shape for
+documentation and demos. It is not a required provider integration format.
 
 ## What `promptc` Compiles
 
@@ -96,8 +103,8 @@ runtime can keep the agent contract separate from provider-specific call
 packing.
 
 That means the same FA agentic prompt can be reused with different model
-providers or call formats, while the LLM prompt example demonstrates one
-concrete packed-message shape.
+providers or call formats, while this LLM prompt example documents the runtime
+inputs and one possible packed representation.
 
 ## Demonstrating The Final Prompt
 
