@@ -9,6 +9,19 @@ analyse(stock: string, resources: Resource[]) -> FundamentalAnalysisResult
 The compiled artifact is not tied to one ticker. It is a reusable runtime
 template that expects `stock` and client-supplied `resources` as input.
 
+## Agentic Prompt, Not LLM Prompt
+
+This example is an agentic prompt. It describes the responsibility, boundaries,
+runtime inputs and output contract of the Fundamental Analysis Agent.
+
+It is not yet the final LLM prompt for a model call. A future LLM prompt example
+can show how previously collected search or market data is packed into tokens
+and passed to the model context.
+
+The LLM prompt must receive Yahoo Finance data, filings, transcripts or other
+source data as supplied context. It should not instruct the model to search for
+those sources itself.
+
 ## Files
 
 ```text
@@ -64,7 +77,7 @@ Conceptually:
 prompt-fa-agent.mdc
   + stock=AAPL
   + resources=[Yahoo Finance snapshot, filings, transcripts]
-  -> concrete LLM request
+  -> agent runtime prepares concrete LLM request
   -> JSON response matching prompt-fa-agent.schema.json
 ```
 
@@ -109,6 +122,10 @@ collect resources from Yahoo Finance, SEC EDGAR, company annual reports,
 earnings transcripts or internal data stores, but the prompt instructs the
 agent to use only the supplied resources. This makes the example more
 restricted and easier to audit.
+
+The resource collection step is outside this example. The collected data must be
+included in the runtime payload as text, normalized data or source excerpts
+before the LLM call is made.
 
 Some clients may prefer a Python/Pydantic input block instead of JSON Schema.
 That is a client choice. The important part is that the runtime input contract

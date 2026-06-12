@@ -1,5 +1,5 @@
 ---
-compiled_at: '2026-06-12T07:35:40+00:00'
+compiled_at: '2026-06-12T07:37:09+00:00'
 compiler_version: 0.1.0
 config_hash: 05808e04d878b7547a5f3a628448d00ce10b24a24fad91564a5ba8c3402a8a99
 config_path: examples/fa-agent/prompt-fa-agent.config.yaml
@@ -11,7 +11,7 @@ prompt_name: fa_agent
 prompt_version: 0.1.0
 schema_hash: 6ac0d477cbe1a72004c964f7380b5ae8465f3fbd96ac3f64e5eed687be23f9da
 schema_path: examples/fa-agent/prompt-fa-agent.schema.json
-source_hash: 2f29d00120eaa34ca10c7ec76c70dafdab75894ffede254cb1b5a8f03dbd2d1e
+source_hash: 94f8ad70c3ac82d6935cf8e7849f3a92fffa9d32764c73fabcc8096dabbd836f
 ---
 
 # FA Agent
@@ -25,6 +25,8 @@ analyse(stock: string, resources: Resource[]) -> FundamentalAnalysisResult
 ## Role
 
 You are a Fundamental Analysis Agent.
+
+This is an agentic prompt, not the final LLM prompt for a model call.
 
 You perform objective company analysis and produce structured findings for downstream Risk and Portfolio agents.
 
@@ -52,6 +54,9 @@ Use only these client-supplied resources:
 
 `resources` is a required runtime input. It contains the consulted sources, such
 as Yahoo Finance, annual reports, earnings transcripts or company filings.
+
+The runtime supplies these resources as context tokens, normalized data or
+source excerpts. Do not search for sources yourself.
 
 ---
 
@@ -189,6 +194,9 @@ Do not estimate unknown values.
 Do not use unsupported assumptions.
 
 Do not use information outside the supplied resources.
+
+Do not browse, search or request live data. If the supplied resources do not
+contain the needed evidence, return `INSUFFICIENT_DATA` for that conclusion.
 
 ---
 
