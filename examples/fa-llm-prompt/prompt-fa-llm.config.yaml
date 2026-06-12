@@ -1,0 +1,19 @@
+name: fa_llm_prompt
+version: 0.1.0
+description: LLM prompt template that turns the FA agentic prompt and supplied resources into a concrete model request.
+variables:
+  agentic_prompt:
+    required: true
+    default: "{{ agentic_prompt }}"
+  stock:
+    required: true
+    default: "{{ stock }}"
+  resources:
+    required: true
+    default: "{{ resources }}"
+  output_schema:
+    required: true
+    default: "{{ output_schema }}"
+artifact:
+  format: mdc
+  target: examples/fa-llm-prompt/prompt-fa-llm.mdc

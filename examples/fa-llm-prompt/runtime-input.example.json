@@ -1,0 +1,29 @@
+{
+  "agentic_prompt": "Contents of examples/fa-agent/prompt-fa-agent.mdc after frontmatter handling or runtime extraction.",
+  "stock": "AAPL",
+  "resources": [
+    {
+      "id": "src-001",
+      "source": "Yahoo Finance",
+      "resource_type": "market_data",
+      "url": "https://finance.yahoo.com/quote/AAPL",
+      "retrieved_at": "2026-06-12T09:00:00Z",
+      "title": "Apple Inc. quote summary",
+      "content": "Client-provided Yahoo Finance data snapshot. Include actual downloaded quote, valuation, market cap, PE, forward PE, price/sales and related metrics here before the LLM call."
+    },
+    {
+      "id": "src-002",
+      "source": "Company filing",
+      "resource_type": "company_filing",
+      "url": "https://www.apple.com/investor-relations/",
+      "retrieved_at": "2026-06-12T09:05:00Z",
+      "title": "Apple filing excerpt",
+      "content": "Client-provided filing excerpt or normalized data. Include actual revenue, margin, free cash flow, debt, cash and risk factor evidence here before the LLM call."
+    }
+  ],
+  "output_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "title": "Fundamental Analysis Result",
+    "type": "object"
+  }
+}

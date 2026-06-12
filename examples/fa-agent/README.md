@@ -22,6 +22,9 @@ The LLM prompt must receive Yahoo Finance data, filings, transcripts or other
 source data as supplied context. It should not instruct the model to search for
 those sources itself.
 
+See `../fa-llm-prompt/` for the companion example that turns this agentic prompt
+and supplied source data into a concrete LLM prompt template.
+
 ## Files
 
 ```text

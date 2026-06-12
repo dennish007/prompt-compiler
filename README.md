@@ -135,12 +135,15 @@ Start hier:
 ```text
 guideline-prompt.md
 examples/fa-agent/README.md
+examples/fa-llm-prompt/README.md
 ```
 
 De guideline beschrijft het gebruik van `promptc`, de sidecar convention en de
 rol van compiled Markdown. Het FA Agent voorbeeld laat zien hoe een reusable
 prompt wordt gecompileerd terwijl runtime input, zoals een `stock`, pas bij
-uitvoering wordt aangeleverd.
+uitvoering wordt aangeleverd. Het FA LLM Prompt voorbeeld laat zien hoe een
+agentic prompt samen met aangeleverde brondata wordt verpakt tot een concrete
+LLM prompt.
 
 ## Commands
 
@@ -278,6 +281,9 @@ contracts/
   prompt-compiler.output.schema.json
 docs/
   outline.md
+examples/
+  fa-agent/
+  fa-llm-prompt/
 guideline-prompt.md
 runbook/
   runbook.md
