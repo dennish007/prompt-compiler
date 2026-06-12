@@ -1,0 +1,23 @@
+{
+  "stock": "AAPL",
+  "resources": [
+    {
+      "id": "src-001",
+      "source": "Yahoo Finance",
+      "resource_type": "market_data",
+      "url": "https://finance.yahoo.com/quote/AAPL",
+      "retrieved_at": "2026-06-12T09:00:00Z",
+      "title": "Apple Inc. quote summary",
+      "content": "Client-provided market data snapshot for AAPL. Include the actual downloaded valuation, price and market metrics here before runtime."
+    },
+    {
+      "id": "src-002",
+      "source": "Company annual report",
+      "resource_type": "annual_report",
+      "url": "https://www.apple.com/investor-relations/",
+      "retrieved_at": "2026-06-12T09:05:00Z",
+      "title": "Apple investor relations source package",
+      "content": "Client-provided annual report excerpt or normalized filing data. Include revenue, margin, cash flow, debt and risk factor evidence here before runtime."
+    }
+  ]
+}

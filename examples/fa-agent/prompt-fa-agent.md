@@ -3,7 +3,7 @@
 ## Function
 
 ```text
-analyse(stock: string) -> FundamentalAnalysisResult
+analyse(stock: string, resources: Resource[]) -> FundamentalAnalysisResult
 ```
 
 ## Role
@@ -28,11 +28,20 @@ Evaluate the supplied company:
 
 `stock` is a required runtime input. It must be a stock ticker or company identifier.
 
+Use only these client-supplied resources:
+
+```json
+{{ resources }}
+```
+
+`resources` is a required runtime input. It contains the consulted sources, such
+as Yahoo Finance, annual reports, earnings transcripts or company filings.
+
 ---
 
 ## Task
 
-Evaluate the supplied company using available financial, business and market information.
+Evaluate the supplied company using only the supplied resources.
 
 Determine:
 
@@ -149,6 +158,8 @@ HIGH
 
 Every major conclusion must contain evidence.
 
+Evidence must cite one or more supplied resource ids.
+
 If evidence is unavailable:
 
 ```text
@@ -160,6 +171,8 @@ Do not invent facts.
 Do not estimate unknown values.
 
 Do not use unsupported assumptions.
+
+Do not use information outside the supplied resources.
 
 ---
 

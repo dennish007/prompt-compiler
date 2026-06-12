@@ -3,11 +3,11 @@
 This example models the Fundamental Analysis Agent as a typed prompt function:
 
 ```text
-analyse(stock: string) -> FundamentalAnalysisResult
+analyse(stock: string, resources: Resource[]) -> FundamentalAnalysisResult
 ```
 
 The compiled artifact is not tied to one ticker. It is a reusable runtime
-template that expects `stock` as input.
+template that expects `stock` and client-supplied `resources` as input.
 
 ## Files
 
@@ -17,6 +17,7 @@ prompt-fa-agent.config.yaml
 prompt-fa-agent.input.schema.json
 prompt-fa-agent.schema.json
 prompt-fa-agent.mdc
+runtime-input.example.json
 ```
 
 ## Compile
@@ -42,7 +43,18 @@ At runtime, the caller supplies a concrete stock value:
 
 ```json
 {
-  "stock": "AAPL"
+  "stock": "AAPL",
+  "resources": [
+    {
+      "id": "src-001",
+      "source": "Yahoo Finance",
+      "resource_type": "market_data",
+      "url": "https://finance.yahoo.com/quote/AAPL",
+      "retrieved_at": "2026-06-12T09:00:00Z",
+      "title": "Apple Inc. quote summary",
+      "content": "Client-provided market data snapshot."
+    }
+  ]
 }
 ```
 
@@ -51,27 +63,38 @@ Conceptually:
 ```text
 prompt-fa-agent.mdc
   + stock=AAPL
+  + resources=[Yahoo Finance snapshot, filings, transcripts]
   -> concrete LLM request
   -> JSON response matching prompt-fa-agent.schema.json
 ```
 
 `promptc` does not execute the model and does not decide which stock to analyze.
 It compiles the prompt function artifact. The runtime system is responsible for
-binding `stock` and calling the model.
+binding `stock`, supplying `resources` and calling the model.
 
 ## Runtime Input
 
-The runtime input is intentionally small:
+The runtime input is intentionally explicit:
 
 ```text
-analyse(stock: string)
+analyse(stock: string, resources: Resource[])
 ```
 
 This input can be represented as JSON:
 
 ```json
 {
-  "stock": "AAPL"
+  "stock": "AAPL",
+  "resources": [
+    {
+      "id": "src-001",
+      "source": "Yahoo Finance",
+      "resource_type": "market_data",
+      "url": "https://finance.yahoo.com/quote/AAPL",
+      "retrieved_at": "2026-06-12T09:00:00Z",
+      "content": "Client-provided market data snapshot."
+    }
+  ]
 }
 ```
 
@@ -80,6 +103,12 @@ The client owns this contract. In this example the client supplies:
 ```text
 prompt-fa-agent.input.schema.json
 ```
+
+The `resources` array is the evidence boundary for the agent. A client may
+collect resources from Yahoo Finance, SEC EDGAR, company annual reports,
+earnings transcripts or internal data stores, but the prompt instructs the
+agent to use only the supplied resources. This makes the example more
+restricted and easier to audit.
 
 Some clients may prefer a Python/Pydantic input block instead of JSON Schema.
 That is a client choice. The important part is that the runtime input contract
@@ -111,6 +140,9 @@ also valid. `promptc` does not create the output contract; it only consumes the
 output schema sidecar so the compiled artifact can be linked to a stable output
 contract through `schema_hash`.
 
+In this example, evidence fields are objects with a `resource_id`. That keeps
+the output contract aligned with the restricted input resources.
+
 Because input and output contracts are sidecars, the prompt body does not need a
 long final "return JSON only" section. Those requirements belong in the runtime
 contract and schema.
@@ -137,3 +169,15 @@ prompt-fa-agent.schema.json
 
 The compiled `.mdc` includes the `schema_hash`, so runtime tooling can verify
 which output contract belongs to the prompt artifact.
+
+## Source Resource Example
+
+See:
+
+```text
+runtime-input.example.json
+```
+
+That file is intentionally a runtime input example, not a compile input.
+`promptc` compiles the reusable prompt. The client or runtime collects the
+actual sources and binds them when calling the compiled prompt.

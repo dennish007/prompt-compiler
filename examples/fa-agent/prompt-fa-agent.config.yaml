@@ -5,6 +5,9 @@ variables:
   stock:
     required: true
     default: "{{ stock }}"
+  resources:
+    required: true
+    default: "{{ resources }}"
 artifact:
   format: mdc
   target: examples/fa-agent/prompt-fa-agent.mdc

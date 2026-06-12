@@ -28,7 +28,7 @@
         "evidence": {
           "type": "array",
           "items": {
-            "type": "string"
+            "$ref": "#/$defs/evidence"
           }
         }
       },
@@ -53,7 +53,7 @@
           "evidence": {
             "type": "array",
             "items": {
-              "type": "string"
+              "$ref": "#/$defs/evidence"
             }
           }
         },
@@ -76,7 +76,7 @@
         "evidence": {
           "type": "array",
           "items": {
-            "type": "string"
+            "$ref": "#/$defs/evidence"
           }
         }
       },
@@ -96,8 +96,25 @@
         "evidence": {
           "type": "array",
           "items": {
-            "type": "string"
+            "$ref": "#/$defs/evidence"
           }
+        }
+      },
+      "additionalProperties": false
+    },
+    "evidence": {
+      "type": "object",
+      "required": ["resource_id", "detail"],
+      "properties": {
+        "resource_id": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Id of the supplied runtime resource that supports this evidence."
+        },
+        "detail": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Specific fact, metric or quote from the supplied resource."
         }
       },
       "additionalProperties": false

@@ -2,12 +2,62 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "FA Agent Runtime Input",
   "type": "object",
-  "required": ["stock"],
+  "required": ["stock", "resources"],
   "properties": {
     "stock": {
       "type": "string",
       "minLength": 1,
       "description": "Stock ticker or company identifier to analyze."
+    },
+    "resources": {
+      "type": "array",
+      "minItems": 1,
+      "description": "Client-supplied sources consulted before runtime. The agent may only use these resources as evidence.",
+      "items": {
+        "type": "object",
+        "required": ["id", "source", "resource_type", "retrieved_at", "content"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Stable source id used for evidence citations."
+          },
+          "source": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Source name, for example Yahoo Finance, SEC EDGAR or company annual report."
+          },
+          "resource_type": {
+            "type": "string",
+            "enum": [
+              "market_data",
+              "financial_statement",
+              "annual_report",
+              "earnings_transcript",
+              "company_filing",
+              "news",
+              "other"
+            ]
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "retrieved_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "title": {
+            "type": "string"
+          },
+          "content": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Client-provided source excerpt, normalized data snapshot or summary."
+          }
+        },
+        "additionalProperties": false
+      }
     }
   },
   "additionalProperties": false
